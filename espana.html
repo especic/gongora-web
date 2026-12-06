@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" data-page="espana">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>España en datos: PIB, paro e inflación por comunidad y provincia — Góngora Research</title>
+  <meta name="description" content="Explora España con datos oficiales del INE: PIB, crecimiento, paro, inflación y población por comunidad autónoma y provincia, con sus presidentes y alcaldes actuales. Se actualiza cada día.">
+  <!-- seo -->
+  <link rel="canonical" href="https://gongora.es/espana">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Góngora Research">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="España en datos: PIB, paro e inflación por comunidad y provincia — Góngora Research">
+  <meta property="og:description" content="Explora España con datos oficiales del INE: PIB, crecimiento, paro, inflación y población por comunidad autónoma y provincia, con sus presidentes y alcaldes actuales. Se actualiza cada día.">
+  <meta property="og:url" content="https://gongora.es/espana">
+  <meta property="og:image" content="https://gongora.es/assets/img/og.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Góngora Research: el pulso de la economía mundial">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="https://gongora.es/assets/img/logo.png">
+  <!-- /seo -->
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-composite-projections@1.4.0/d3-composite-projections.min.js" defer></script>
+  <script src="assets/js/core.js?v=20261206" defer></script>
+  <script src="assets/js/espana.js?v=20261206" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main>
+  <section class="mod-head es-head">
+    <span class="mod-index">02 / 07 — ESPAÑA</span>
+    <div class="wrap">
+      <div><span class="eyebrow"><b>●</b> Datos oficiales · se actualiza cada día</span><h1 class="display split">España, <span class="serif">provincia a provincia.</span></h1></div>
+      <div>
+        <p class="lede" data-reveal>La economía de España con los datos del INE: cuánto produce, cuánto crece, cuánta gente busca trabajo y cuánto suben los precios. Baja al detalle de cada comunidad autónoma y de cada provincia, y descubre quién gobierna en cada una.</p>
+        <div class="leaders" id="es-lideres" data-reveal style="--d:.1s"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Indicadores nacionales -->
+  <section class="wrap es-kpis" id="es-kpis" aria-label="Indicadores nacionales"></section>
+
+  <section class="wrap es-nat">
+    <div class="pnl es-nat-chart">
+      <div class="pnl-h"><span>Evolución · España</span>
+        <div class="seg" id="es-nat-seg">
+          <button data-k="pib_anual" aria-pressed="true">Crecimiento del PIB</button><button data-k="paro" aria-pressed="false">Paro</button><button data-k="ipc" aria-pressed="false">Inflación</button><button data-k="deuda" aria-pressed="false">Deuda pública</button>
+        </div></div>
+      <div class="pnl-b"><div id="es-nat-chart"></div></div>
+      <div class="pnl-f" id="es-nat-src"></div>
+    </div>
+    <aside class="pnl learn" id="es-learn" aria-live="polite"></aside>
+  </section>
+
+  <!-- Explorador territorial -->
+  <section class="es-explorer" id="territorios">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="eyebrow"><b>●</b> Explorador territorial</span><h2 class="display split">Diecisiete comunidades, <span class="serif">cincuenta provincias.</span></h2></div>
+        <p class="lede" data-reveal>Elige un indicador y pulsa en el mapa: entra en una comunidad para ver sus provincias, compara con la media de España y abre su ficha con quién gobierna.</p>
+      </div>
+      <div class="es-tools">
+        <div class="seg" id="es-nivel"><button data-v="ccaa" aria-pressed="true">Comunidades</button><button data-v="prov" aria-pressed="false">Provincias</button></div>
+        <div class="seg" id="es-ind"></div>
+        <button class="btn sm ghost" id="es-reset" hidden>← Toda España</button>
+      </div>
+      <div class="es-grid">
+        <div class="es-map-wrap">
+          <svg id="es-map" role="img" aria-label="Mapa de España por territorios"></svg>
+          <div class="ctip" id="es-tip"></div>
+          <div class="es-legend" id="es-legend"></div>
+        </div>
+        <aside class="es-side" id="es-side" aria-live="polite"></aside>
+      </div>
+      <div class="pnl es-rank">
+        <div class="pnl-h"><span id="es-rank-t">Ranking</span><span class="r" id="es-rank-p"></span></div>
+        <div class="es-rank-list" id="es-rank"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aprender a leer los datos -->
+  <section class="sec" id="aprender">
+    <div class="wrap">
+      <div class="sec-h"><div><span class="eyebrow"><b>●</b> Para aprender</span><h2 class="display split">Cómo leer <span class="serif">estos datos.</span></h2></div></div>
+      <div class="learn-grid" data-reveal>
+        <article><span class="n">01</span><h3>Paro de la EPA y paro registrado</h3><p>La tasa de paro de esta página sale de la Encuesta de Población Activa (EPA), una encuesta trimestral del INE a hogares. El «paro registrado» que se publica cada mes es otra cosa: las personas inscritas en las oficinas de empleo. Por eso las dos cifras no coinciden.</p></article>
+        <article><span class="n">02</span><h3>Por qué el PIB provincial va con retraso</h3><p>El PIB por comunidades y provincias se calcula una vez al año (Contabilidad Regional de España) y necesita mucha información. El dato de comunidades llega antes que el de provincias, así que cada cifra muestra siempre su año.</p></article>
+        <article><span class="n">03</span><h3>Precios corrientes y crecimiento real</h3><p>El PIB «a precios corrientes» incluye la subida de los precios. El crecimiento «real» o «en volumen» la descuenta: mide si de verdad se produce más. Para comparar el bienestar entre territorios se usa el PIB per cápita.</p></article>
+        <article><span class="n">04</span><h3>Quién gobierna, y de dónde sale</h3><p>Los cargos (presidentes autonómicos, de diputaciones o cabildos y alcaldes de las capitales) vienen de Wikidata, una base de conocimiento abierta. Se consulta cada día, pero tras un cambio puede tardar unos días en actualizarse.</p></article>
+      </div>
+      <p class="note" id="es-fuentes">Fuentes: INE, Eurostat y Wikidata.</p>
+    </div>
+  </section>
+</main>
+<div id="shell-foot"></div>
+</body>
+</html>

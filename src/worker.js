@@ -2,62 +2,52 @@
  * Worker de gongora.es (Cloudflare Workers con archivos estáticos).
  *
  * Cloudflare sirve directamente todos los archivos de la web (HTML, CSS, JS y datos).
- * Este código solo se ejecuta para las rutas /api/*; hoy solo existe /api/aviones.
+ * Este código solo se ejecuta para las rutas /api/*:
+ *   GET  /api/aviones    aviones en vuelo (src/aviones.js)
+ *   GET  /api/config     qué funciones están activadas (correo, Google, anti-bots)
+ *   POST /api/contacto   formulario de contacto (src/contacto.js)
+ *   /api/auth/*, /api/yo, /api/informes   cuentas de socio (src/cuentas.js)
  *
- * /api/aviones: OpenSky Network no acepta conexiones desde los servidores de Cloudflare,
- * así que la descarga la hace GitHub Actions, normalmente cada hora (.github/workflows/aviones.yml),
- * y la publica como archivo de la versión «aviones» del repositorio (variable AVIONES_URL
- * en wrangler.jsonc). Este Worker la lee de ahí y la guarda un par de minutos para no pedirla
- * en cada visita. Cada respuesta lleva la hora real de la lectura de OpenSky («time»), y la
- * web la muestra siempre.
+ * Variables (wrangler.jsonc): AVIONES_URL, CORREO_DESTINO, CORREO_REMITENTE, GOOGLE_CLIENT_ID, TURNSTILE_SITE_KEY
+ * Secretos (panel de Cloudflare → Worker → Settings → Variables and Secrets):
+ *   RESEND_API_KEY, GOOGLE_CLIENT_SECRET, TURNSTILE_SECRET
+ * Base de datos: D1 con el nombre de enlace DB (cuentas, sesiones y copia de los mensajes).
  */
-const VIGENCIA = 120;          // segundos que se reutiliza la última descarga
-const PAUSA_TRAS_FALLO = 30;   // no reintentar antes de 30 s
+import { HttpError, json } from "./util.js";
+import { aviones } from "./aviones.js";
+import { contacto } from "./contacto.js";
+import { correoActivo } from "./correo.js";
+import { rutasCuentas } from "./cuentas.js";
 
-let mem = { body: null, t: 0 };   // última descarga buena (en memoria del Worker)
-let pausaHasta = 0;
-
-const json = (body, { ttl = 60, status = 200, extra = {} } = {}) => new Response(body, {
-  status,
-  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": ttl ? `public, max-age=${ttl}` : "no-store", ...extra },
-});
-
-async function aviones(request, env, ctx) {
-  const ahora = Date.now();
-  if (mem.body && ahora - mem.t < VIGENCIA * 1000) return json(mem.body);
-
-  // Caché de Cloudflare: compartida entre visitantes (solo actúa con dominio propio)
-  const cache = caches.default, clave = new Request(new URL("/api/aviones", request.url));
-  const hit = await cache.match(clave).catch(() => null);
-  if (hit) return hit;
-
-  const respaldo = (motivo) => mem.body
-    ? json(mem.body, { extra: { "X-Datos": "ultima-lectura-disponible" } })
-    : json(JSON.stringify({ error: motivo }), { ttl: 0, status: 502 });
-  if (ahora < pausaHasta) return respaldo("Datos de aviones no disponibles por ahora");
-
-  try {
-    if (!env.AVIONES_URL) throw new Error("Falta la variable AVIONES_URL");
-    const r = await fetch(env.AVIONES_URL, { signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw new Error(`La descarga de aviones respondió ${r.status}`);
-    const body = await r.text(), d = JSON.parse(body);
-    if (!Array.isArray(d.a) || !d.time) throw new Error("Archivo de aviones con formato inesperado");
-    mem = { body, t: ahora };
-    ctx.waitUntil(cache.put(clave, json(body, { ttl: VIGENCIA })).catch(() => {}));
-    return json(body);
-  } catch (e) {
-    pausaHasta = ahora + PAUSA_TRAS_FALLO * 1000;
-    return respaldo(String(e.message || e));
-  }
-}
+const rutas = {
+  "GET /api/aviones": aviones,
+  "HEAD /api/aviones": aviones,
+  "GET /api/config": (request, env) => json({
+    db: !!env.DB,
+    correo: correoActivo(env),
+    cuentas: !!env.DB && correoActivo(env),
+    google: !!(env.DB && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+    turnstile: env.TURNSTILE_SECRET && env.TURNSTILE_SITE_KEY ? env.TURNSTILE_SITE_KEY : null,
+  }, { ttl: 60 }),
+  "POST /api/contacto": contacto,
+  ...rutasCuentas,
+};
 
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
-    if (pathname === "/api/aviones") {
-      if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
-      return aviones(request, env, ctx);
+    if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    const ruta = rutas[`${request.method} ${pathname}`];
+    if (!ruta) {
+      const existe = Object.keys(rutas).some((k) => k.endsWith(" " + pathname));
+      return existe ? json({ error: "Método no permitido" }, { status: 405 }) : env.ASSETS.fetch(request);   // ruta desconocida → página 404
     }
-    return env.ASSETS.fetch(request);   // cualquier otra ruta /api/* → página 404
+    try {
+      return await ruta(request, env, ctx);
+    } catch (e) {
+      if (e instanceof HttpError) return json({ error: e.message, ...e.extra }, { status: e.status });
+      console.error(e);
+      return json({ error: "Error interno. Inténtalo de nuevo en unos minutos." }, { status: 500 });
+    }
   },
 };

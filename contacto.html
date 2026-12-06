@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es" data-page="contacto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto — Góngora Research</title>
+  <meta name="description" content="Escríbeme: proyectos de análisis de datos para ayuntamientos, cuerpos de seguridad, administraciones y empresas, colaboraciones o prensa.">
+  <!-- seo -->
+  <link rel="canonical" href="https://gongora.es/contacto">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Góngora Research">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Contacto — Góngora Research">
+  <meta property="og:description" content="Escríbeme: proyectos de análisis de datos para ayuntamientos, cuerpos de seguridad, administraciones y empresas, colaboraciones o prensa.">
+  <meta property="og:url" content="https://gongora.es/contacto">
+  <meta property="og:image" content="https://gongora.es/assets/img/og.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Góngora Research: el pulso de la economía mundial">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="https://gongora.es/assets/img/logo.png">
+  <!-- /seo -->
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="assets/js/core.js?v=20261206" defer></script>
+  <script src="assets/js/formularios.js?v=20261206" defer></script>
+  <script src="assets/js/contacto.js?v=20261206" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main>
+  <section class="mod-head contact-head">
+    <span class="mod-index">CONTACTO</span>
+    <div class="wrap">
+      <div><span class="eyebrow"><b>●</b> Contacto</span><h1 class="display split">Hablemos <span class="serif">de datos.</span></h1></div>
+      <div>
+        <p class="lede" data-reveal>Proyectos de análisis para ayuntamientos, cuerpos de seguridad, administraciones y empresas; colaboraciones, prensa o cualquier duda sobre la web. Leo cada mensaje y respondo personalmente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap contact-grid">
+    <!-- Formulario -->
+    <div class="form-card" data-reveal>
+      <div class="form-card-h"><span class="n">01</span><div><h2>Envíame un mensaje</h2><p>Llega directamente a mi correo y te respondo desde <span class="mail-slot">mi dirección personal</span>.</p></div></div>
+      <form id="f-contacto" class="form" novalidate>
+        <fieldset class="fx">
+          <legend>Escribes como</legend>
+          <div class="seg seg-lg" id="c-tipo" role="radiogroup">
+            <button type="button" data-v="institucion" aria-pressed="true">Institución pública</button>
+            <button type="button" data-v="empresa" aria-pressed="false">Empresa</button>
+            <button type="button" data-v="particular" aria-pressed="false">Particular</button>
+            <button type="button" data-v="prensa" aria-pressed="false">Prensa</button>
+          </div>
+        </fieldset>
+        <div class="fx-row">
+          <label class="fx"><span>Nombre</span><input class="inp" name="nombre" autocomplete="name" required maxlength="100" placeholder="Tu nombre y apellidos"></label>
+          <label class="fx"><span>Correo electrónico</span><input class="inp" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@organizacion.es"></label>
+        </div>
+        <div class="fx-row">
+          <label class="fx" id="c-org"><span>Organización</span><input class="inp" name="organizacion" autocomplete="organization" maxlength="140" placeholder="Ayuntamiento, cuerpo, empresa o medio"></label>
+          <label class="fx"><span>Asunto</span><input class="inp" name="asunto" maxlength="160" placeholder="¿De qué quieres hablar?"></label>
+        </div>
+        <label class="fx"><span>Mensaje <em class="cnt" id="c-cnt">0 / 5.000</em></span><textarea class="inp" name="mensaje" rows="7" required maxlength="5000" placeholder="Cuéntame qué necesitas, qué datos tenéis y en qué plazo."></textarea></label>
+        <label class="hp" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="acepto" required><i></i><span>He leído la <a href="privacidad.html" target="_blank">política de privacidad</a> y acepto que se usen mis datos solo para responder a este mensaje.</span></label>
+        <div class="ts-slot"></div>
+        <div class="alert" role="alert" hidden></div>
+        <div class="form-actions"><button class="btn primary lg" type="submit"><span class="lbl">Enviar mensaje</span><span class="arr">→</span></button><span class="form-hint">Tus datos no se ceden a nadie.</span></div>
+      </form>
+      <div class="sent" hidden>
+        <svg class="sent-ok" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
+        <h3>Mensaje enviado</h3>
+        <p>Gracias. Ya está en mi correo y te responderé personalmente lo antes posible. Referencia <b class="mono" id="c-ref"></b>.</p>
+        <button class="btn" type="button" id="c-otro">Escribir otro mensaje</button>
+      </div>
+    </div>
+
+    <!-- Columna lateral -->
+    <aside class="contact-side">
+      <div class="side-block" data-reveal style="--d:.1s">
+        <span class="eyebrow"><b>●</b> Correo directo</span>
+        <a class="mail-big" id="c-mail" href="#">—</a>
+        <p>Si lo prefieres, escríbeme sin formulario. Para proyectos con instituciones, indica el organismo y una persona de contacto.</p>
+      </div>
+      <div class="side-block" data-reveal style="--d:.18s">
+        <span class="eyebrow"><b>●</b> Qué pasa después</span>
+        <ol class="steps">
+          <li><b>Recibo tu mensaje</b><span>Llega al momento a mi bandeja de entrada.</span></li>
+          <li><b>Te respondo yo</b><span>Sin respuestas automáticas: lo leo y contesto personalmente.</span></li>
+          <li><b>Si es un proyecto</b><span>Preparo una propuesta con un prototipo hecho con datos públicos.</span></li>
+        </ol>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Servicios para instituciones -->
+  <section class="sec svc" id="instituciones">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="eyebrow"><b>●</b> Para instituciones</span><h2 class="display split">Inteligencia de datos <span class="serif">para lo público.</span></h2></div>
+        <p class="lede" data-reveal>Una sola pantalla que une las fuentes que hoy están dispersas —estadísticas oficiales, registros propios, mapas y datos en tiempo real— para decidir con información, no con intuiciones. Pensado para ayuntamientos, policías locales, diputaciones y organismos públicos.</p>
+      </div>
+      <div class="svc-grid">
+        <a class="svc-card" href="espana.html" data-reveal>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 17h36M15 17v23M22 26h14M22 32h9"/></svg>
+          <span class="n">01</span><h3>Cuadro de mando municipal</h3>
+          <p>Población, empleo, presupuesto y servicios en una sola vista que se actualiza sola con datos del INE, el SEPE y los registros del propio ayuntamiento.</p>
+          <span class="ex">Ejemplo en esta web: España por provincias <span class="arr">→</span></span></a>
+        <a class="svc-card" href="mapa.html" data-reveal style="--d:.06s">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path d="M18 7v29M30 12v29"/></svg>
+          <span class="n">02</span><h3>Mapas y análisis territorial</h3>
+          <p>Por barrios, distritos o municipios: dónde se concentra cada problema, cómo evoluciona y qué zonas necesitan atención antes.</p>
+          <span class="ex">Ejemplo en esta web: mapa económico mundial <span class="arr">→</span></span></a>
+        <a class="svc-card" href="transporte.html" data-reveal style="--d:.12s">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z"/><path d="M17 24l5 5 9-10"/></svg>
+          <span class="n">03</span><h3>Seguridad y emergencias</h3>
+          <p>Análisis de criminalidad e incidencias con el Balance de Criminalidad del Ministerio del Interior y los datos que la institución autorice, siempre agregados y conforme al RGPD.</p>
+          <span class="ex">Ejemplo en esta web: seguimiento en tiempo real <span class="arr">→</span></span></a>
+        <a class="svc-card" href="datos.html" data-reveal style="--d:.18s">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36"/><path d="M10 30l8-9 7 6 13-15"/><circle cx="38" cy="12" r="2.5"/></svg>
+          <span class="n">04</span><h3>Informes y previsiones</h3>
+          <p>Informes periódicos con indicadores clave, comparativas con otros territorios y alertas cuando un dato cambia de tendencia.</p>
+          <span class="ex">Ejemplo en esta web: data center <span class="arr">→</span></span></a>
+      </div>
+      <ol class="process" data-reveal>
+        <li><span>01</span><b>Conversación</b><em>Qué decisiones queréis tomar y con qué datos contáis.</em></li>
+        <li><span>02</span><b>Prototipo</b><em>Una primera versión con datos públicos para validar la idea.</em></li>
+        <li><span>03</span><b>Integración</b><em>Conexión con vuestras fuentes, con acuerdo de tratamiento de datos.</em></li>
+        <li><span>04</span><b>Entrega</b><em>Formación del equipo y mantenimiento.</em></li>
+      </ol>
+      <p class="note">Los ejemplos de esta web están hechos solo con datos públicos. Para trabajar con datos de una institución se firma antes un contrato de encargo de tratamiento conforme al RGPD y la LOPDGDD; nunca se analizan personas concretas, solo datos agregados.</p>
+    </div>
+  </section>
+</main>
+<div id="shell-foot"></div>
+</body>
+</html>

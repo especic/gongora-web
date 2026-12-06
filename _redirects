@@ -1,0 +1,3 @@
+# Redirecciones permanentes (Cloudflare las aplica antes de servir los archivos)
+/sobre-mi        /contacto  301
+/sobre-mi.html   /contacto  301

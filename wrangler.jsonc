@@ -1,8 +1,11 @@
 // Configuración de Cloudflare Workers para gongora.es
 // · Los archivos de la web se sirven tal cual desde la carpeta del proyecto
 //   (lo que no forma parte de la web está en .assetsignore).
-// · src/worker.js solo atiende /api/* (los aviones).
+// · src/worker.js solo atiende /api/* (aviones, contacto y cuentas de socio).
 // · AVIONES_URL: archivo que publica GitHub Actions, normalmente cada hora (.github/workflows/aviones.yml).
+// · DB: base de datos D1 de las cuentas de socio. Cloudflare la crea sola en el primer despliegue.
+// · Secretos que se añaden en el panel (Worker → Settings → Variables and Secrets), nunca aquí:
+//   RESEND_API_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, TURNSTILE_SITE_KEY, TURNSTILE_SECRET.
 // · El nombre tiene que coincidir con el del Worker en el panel de Cloudflare.
 {
   "name": "gongora-web",
@@ -10,8 +13,13 @@
   "compatibility_date": "2026-06-01",
   "keep_vars": true,
   "vars": {
-    "AVIONES_URL": "https://github.com/especic/gongora-web/releases/download/aviones/aviones.json"
+    "AVIONES_URL": "https://github.com/especic/gongora-web/releases/download/aviones/aviones.json",
+    "CORREO_DESTINO": "angel@gongora.es",
+    "CORREO_REMITENTE": "Góngora Research <web@gongora.es>"
   },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "gongora-socios" }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

@@ -1,30 +1,42 @@
-# Actualiza las series de FRED cada día laborable y sube los cambios.
-# Cloudflare Pages vuelve a publicar la web automáticamente tras cada push.
+# Actualiza los datos cada día y sube los cambios; Cloudflare vuelve a publicar la web sola.
+#  · scripts/actualizar_datos.py   series de FRED
+#  · scripts/espana.py             España por comunidad y provincia (INE, Eurostat) y cargos actuales (Wikidata)
 name: Actualizar datos
 
 on:
   schedule:
-    - cron: "30 6 * * 1-5"   # 06:30 UTC, de lunes a viernes
-  workflow_dispatch:          # botón "Run workflow" para ejecutarlo a mano
+    - cron: "30 6 * * *"   # 06:30 UTC, todos los días
+  workflow_dispatch:        # botón "Run workflow" para ejecutarlo a mano
 
 permissions:
   contents: write
 
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
 jobs:
   datos:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Descargar series
+      - name: Descargar series de FRED
         run: python3 scripts/actualizar_datos.py
+      - name: Descargar datos de España y cargos actuales
+        # Si el INE o Wikidata fallan un día, se conservan los datos anteriores y se sigue
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python3 scripts/espana.py
       - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add datos
-          git diff --cached --quiet || git commit -m "Datos actualizados $(date -u +%F)"
+          git diff --cached --quiet && exit 0
+          git commit -m "Datos actualizados $(date -u +%F)"
+          git pull --rebase
           git push

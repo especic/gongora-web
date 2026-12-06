@@ -29,6 +29,8 @@ G.big = (v, d = 1) => {
 };
 // Las fechas de las series son medianoche UTC: se muestran en UTC para no desplazarlas un día
 G.date = (d, o = { day: "numeric", month: "short", year: "numeric" }) => new Date(d).toLocaleDateString("es-ES", { timeZone: "UTC", ...o }).replace(".", "");
+// «Desde» de un cargo con la precisión que da la fuente: «2023», «jul 2023» o «julio de 2023»
+G.desde = (d, month = "long") => !d ? "" : /^\d{4}$/.test(d) ? d : G.date(d.length === 7 ? d + "-01" : d, { month, year: "numeric" });
 G.iso = (d) => new Date(d).toISOString().slice(0, 10);
 G.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 G.colors = ["#5b8cff", "#c08a1f", "#c65bd6", "#e0602e", "#1f9fb3"];
@@ -149,13 +151,14 @@ G.series = (id) => {
 const LOGO = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.5"/><path d="M12 1.75c-3 2.7-4.5 6.1-4.5 10.25S9 19.55 12 22.25" stroke="currentColor" stroke-width="1.1" opacity=".45"/><path d="M12 12h10.25" stroke="#5b8cff" stroke-width="1.5"/><path d="M19.25 4.75A10.2 10.2 0 0 0 12 1.75" stroke="#060708" stroke-width="3"/></svg>`;
 const NAV = [
   ["terminal", "01", "Terminal", "terminal.html"],
-  ["mapa", "02", "Mapa", "mapa.html"],
-  ["transporte", "03", "Transporte", "transporte.html"],
-  ["laboratorio", "04", "Laboratorio", "laboratorio.html"],
-  ["datos", "05", "Data center", "datos.html"],
-  ["informes", "06", "Informes", "informes/index.html"],
-  ["sobre", "07", "Sobre mí", "sobre-mi.html"],
+  ["espana", "02", "España", "espana.html"],
+  ["mapa", "03", "Mundo", "mapa.html"],
+  ["transporte", "04", "Transporte", "transporte.html"],
+  ["laboratorio", "05", "Laboratorio", "laboratorio.html"],
+  ["datos", "06", "Datos", "datos.html"],
+  ["informes", "07", "Informes", "informes/index.html"],
 ];
+const ICON_MAPA = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="2.6" cy="3.4" r="1.1" fill="currentColor"/><circle cx="13.2" cy="4.2" r="1.1" fill="currentColor"/><circle cx="12.4" cy="12.6" r="1.1" fill="currentColor"/><circle cx="3.4" cy="12.2" r="1.1" fill="currentColor"/><path d="M3.4 4.2L7 7.2M12.3 4.8L9 7.2M11.6 11.8L9.1 9M4.2 11.5L7 9" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg>`;
 
 function shell() {
   const top = document.getElementById("shell-top");
@@ -166,6 +169,8 @@ function shell() {
       <a class="brand" href="${ROOT}index.html" aria-label="Góngora Research, inicio">${LOGO}<span class="brand-word">GÓNGORA<i>Research</i></span></a>
       <nav class="nav" aria-label="Principal">${NAV.map(([k, n, t, h]) => `<a href="${ROOT}${h}"${k === PAGE ? ' aria-current="page"' : ""}><span class="k">${n}</span>${t}</a>`).join("")}</nav>
       <button class="cmd-btn" type="button" data-cmdk><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4"/></svg><span class="lbl">Buscar datos, activos…</span><span class="kbd">⌘K</span></button>
+      <a class="icon-btn" href="${ROOT}explorar.html" title="Mapa de la web" aria-label="Mapa de la web"${PAGE === "explorar" ? ' aria-current="page"' : ""}>${ICON_MAPA}</a>
+      <a class="acct-btn" href="${ROOT}socios.html" data-acct${PAGE === "socios" ? ' aria-current="page"' : ""}><span class="lbl">Hazte socio</span></a>
       <button class="nav-toggle" type="button" aria-label="Menú" aria-expanded="false">☰</button>
     </div></header>
     <div class="ticker" aria-label="Cotizaciones"><div class="ticker-msg">Conectando con mercados…</div></div>`;
@@ -176,14 +181,14 @@ function shell() {
         <div><a class="brand" href="${ROOT}index.html">${LOGO}<span class="brand-word">GÓNGORA<i>Research</i></span></a>
           <p>Inteligencia económica independiente: mercados, macroeconomía, comercio y geopolítica, construida sobre datos abiertos.</p></div>
         <div><h4>Mercados</h4><a href="${ROOT}terminal.html">Terminal</a><a href="${ROOT}laboratorio.html">Laboratorio</a><a href="${ROOT}datos.html">Data center</a></div>
-        <div><h4>Mundo</h4><a href="${ROOT}mapa.html">Mapa económico</a><a href="${ROOT}transporte.html">Aviones y barcos</a></div>
-        <div><h4>Research</h4><a href="${ROOT}informes/index.html">Informe semanal</a><a href="${ROOT}index.html#agenda">Agenda</a></div>
-        <div><h4>Góngora</h4><a href="${ROOT}sobre-mi.html">Sobre mí</a><a href="${ROOT}sobre-mi.html#contacto">Contacto</a></div>
+        <div><h4>Mundo</h4><a href="${ROOT}espana.html">España</a><a href="${ROOT}mapa.html">Mapa económico</a><a href="${ROOT}transporte.html">Aviones y barcos</a></div>
+        <div><h4>Research</h4><a href="${ROOT}informes/index.html">Informe semanal</a><a href="${ROOT}cuenta.html">Informes detallados</a><a href="${ROOT}explorar.html">Mapa de la web</a></div>
+        <div><h4>Góngora</h4><a href="${ROOT}socios.html">Hazte socio</a><a href="${ROOT}contacto.html">Contacto</a><a href="${ROOT}contacto.html#instituciones">Para instituciones</a></div>
       </div>
       <div class="foot-big" aria-hidden="true">GÓNGORA</div>
       <div class="foot-legal">
-        <p>Fuentes: FRED (Reserva Federal de St. Louis), Banco Central Europeo vía Frankfurter, Banco Mundial, FMI PortWatch, OpenSky Network, Binance. Contenido con fines educativos; no constituye asesoramiento financiero ni recomendación de inversión. Los resultados históricos no garantizan resultados futuros.</p>
-        <p>© ${new Date().getFullYear()} Góngora Research</p>
+        <p>Fuentes: INE, Eurostat, Wikidata, FRED (Reserva Federal de St. Louis), Banco Central Europeo vía Frankfurter, Banco Mundial, FMI PortWatch, OpenSky Network, Binance. Contenido con fines educativos; no constituye asesoramiento financiero ni recomendación de inversión. Los resultados históricos no garantizan resultados futuros.</p>
+        <p><a href="${ROOT}privacidad.html">Privacidad y aviso legal</a> · © ${new Date().getFullYear()} Góngora Research</p>
       </div>
     </div></footer>
     <div class="cmdk" role="dialog" aria-modal="true" aria-label="Buscar"><div class="cmdk-box">
@@ -243,6 +248,9 @@ async function cmdk() {
   let items = NAV.map(([, n, t, h]) => ({ g: "Páginas", t, k: n, h: ROOT + h }));
   items.unshift({ g: "Páginas", t: "Inicio", k: "00", h: ROOT + "index.html" });
   const extra = [
+    ["España · paro, PIB e IPC por provincia", "espana.html"], ["España · presidentes autonómicos y alcaldes", "espana.html#territorios"],
+    ["Hazte socio · cuenta gratuita", "socios.html"], ["Mi cuenta · informes detallados", "cuenta.html"],
+    ["Contacto", "contacto.html"], ["Servicios para instituciones", "contacto.html#instituciones"], ["Mapa de la web", "explorar.html"],
     ["Mapa · Inflación", "mapa.html#inf"], ["Mapa · Crecimiento del PIB", "mapa.html#gdp"], ["Mapa · Deuda pública", "mapa.html#debt"],
     ["Mapa · Exportaciones", "mapa.html#exp"], ["Mapa · Renta per cápita", "mapa.html#gdppc"], ["Aviones en vuelo", "transporte.html#aviones"],
     ["Estrechos marítimos · Suez, Ormuz, Malaca…", "transporte.html#barcos"],
@@ -401,8 +409,70 @@ G.spark = (vals, w = 90, h = 26, color) => {
 /* Animación de números */
 G.countTo = (el, to, fmt, ms = 1400) => {
   const t0 = performance.now(), from = 0;
-  const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 4); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  // El primer fotograma puede llegar con una hora anterior a t0: sin el máximo, la curva daría valores negativos
+  const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 4); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
+};
+
+/* ---------- Sesión de socio: el botón de la cabecera muestra «Mi cuenta» si has entrado ---------- */
+G.yo = () => (G._yo ||= fetch("/api/yo", { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : { usuario: null })).then((d) => d.usuario || null).catch(() => null));
+function cuenta() {
+  const a = document.querySelector("[data-acct]"); if (!a || !/^https?:$/.test(location.protocol)) return;
+  G.yo().then((u) => {
+    if (!u) return;
+    a.href = ROOT + "cuenta.html"; a.classList.add("in");
+    a.innerHTML = `<span class="av">${G.esc((u.nombre || "?").trim()[0].toUpperCase())}</span><span class="lbl">Mi cuenta</span>`;
+    if (PAGE === "cuenta") a.setAttribute("aria-current", "page");
+  });
+}
+
+/* ---------- Cielo de estrellas en gris (fondo animado) ----------
+   G.cielo(canvas, { densidad (píxeles por estrella), horizonte }) · respeta «reducir movimiento» y se pausa fuera de la vista */
+G.cielo = (cv, o = {}) => {
+  if (!cv) return;
+  const ctx = cv.getContext("2d"), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = 1, estrellas = [], fugaz = null, mx = 0, my = 0, visible = true, raf = 0;
+  const crear = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round((W * H) / Math.max(800, o.densidad || 2600));   // densidad: píxeles por estrella
+    estrellas = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() ** 2, f: Math.random() * 6.28, v: 0.4 + Math.random() * 1.6 }));
+  };
+  const pintar = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of estrellas) {
+      const tw = quieto ? 0.8 : 0.55 + 0.45 * Math.sin(t * 0.001 * s.v + s.f);
+      const px = s.x + mx * (s.z * 14), py = s.y + my * (s.z * 14) - (quieto ? 0 : (t * 0.004 * s.z) % H);
+      const y = ((py % H) + H) % H, r = 0.35 + s.z * 1.25;
+      ctx.globalAlpha = (0.18 + s.z * 0.75) * tw; ctx.fillStyle = "#e6e8ec";
+      ctx.beginPath(); ctx.arc(px, y, r, 0, 6.283); ctx.fill();
+      if (s.z > 0.82) { ctx.globalAlpha *= 0.25; ctx.fillRect(px - r * 4, y - 0.3, r * 8, 0.6); ctx.fillRect(px - 0.3, y - r * 4, 0.6, r * 8); }
+    }
+    if (!quieto) {   // estrella fugaz de vez en cuando
+      if (!fugaz && Math.random() < 0.002) fugaz = { x: Math.random() * W * 0.8, y: Math.random() * H * 0.4, k: 0 };
+      if (fugaz) { fugaz.k += 0.018; const L = 120, x = fugaz.x + fugaz.k * 420, y = fugaz.y + fugaz.k * 160;
+        const g = ctx.createLinearGradient(x - L, y - L * 0.38, x, y); g.addColorStop(0, "rgba(230,232,236,0)"); g.addColorStop(1, "rgba(230,232,236,.8)");
+        ctx.globalAlpha = Math.sin(Math.PI * Math.min(fugaz.k, 1)); ctx.strokeStyle = g; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(x - L, y - L * 0.38); ctx.lineTo(x, y); ctx.stroke(); if (fugaz.k >= 1) fugaz = null; }
+    }
+    if (o.horizonte) {   // línea de luz sobre un planeta, en la parte baja
+      const cy = H * (o.horizonte.y ?? 1.55), R = W * (o.horizonte.r ?? 1.05);
+      ctx.globalAlpha = 1;
+      const glow = ctx.createRadialGradient(W / 2, cy - R, 0, W / 2, cy - R, W * 0.5);
+      glow.addColorStop(0, "rgba(220,224,232,.22)"); glow.addColorStop(1, "rgba(220,224,232,0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      ctx.beginPath(); ctx.arc(W / 2, cy, R, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.strokeStyle = "rgba(236,238,242,.85)"; ctx.lineWidth = 1.4; ctx.shadowColor = "rgba(236,238,242,.9)"; ctx.shadowBlur = 18; ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.fillStyle = "#040506"; ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+  const bucle = (t) => { pintar(t); if (!quieto && visible) raf = requestAnimationFrame(bucle); };
+  crear(); bucle(performance.now());
+  new ResizeObserver(() => { crear(); if (quieto || !visible) pintar(performance.now()); }).observe(cv);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; cancelAnimationFrame(raf); if (visible && !quieto) raf = requestAnimationFrame(bucle); }).observe(cv);
+  document.addEventListener("visibilitychange", () => { visible = !document.hidden; cancelAnimationFrame(raf); if (visible && !quieto) raf = requestAnimationFrame(bucle); });
+  addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 };
 
 /* ---------- Arranque ---------- */
@@ -411,5 +481,5 @@ document.addEventListener("DOMContentLoaded", () => {
   const btn = document.querySelector(".nav-toggle"), nav = document.querySelector(".nav");
   btn?.addEventListener("click", () => btn.setAttribute("aria-expanded", nav.classList.toggle("open")));
   clocks(); setInterval(clocks, 15000);
-  ticker(); cmdk(); progress(); G.reveal();
+  ticker(); cmdk(); progress(); cuenta(); G.reveal();
 });

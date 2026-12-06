@@ -5,15 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Góngora Research — Inteligencia económica global</title>
   <meta name="description" content="Mercados, macroeconomía, comercio y geopolítica con datos oficiales: terminal, mapa mundial, aviones y barcos, laboratorio de backtesting y data center.">
+  <!-- seo -->
+  <link rel="canonical" href="https://gongora.es/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Góngora Research">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Góngora Research — Inteligencia económica global">
+  <meta property="og:description" content="Mercados, macroeconomía, comercio y geopolítica con datos oficiales: terminal, mapa mundial, aviones y barcos, laboratorio de backtesting y data center.">
+  <meta property="og:url" content="https://gongora.es/">
+  <meta property="og:image" content="https://gongora.es/assets/img/og.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Góngora Research: el pulso de la economía mundial">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="https://gongora.es/assets/img/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gongora.es/#web","url":"https://gongora.es/","name":"Góngora Research","alternateName":"gongora.es","inLanguage":"es-ES","publisher":{"@id":"https://gongora.es/#org"}},{"@type":"Organization","@id":"https://gongora.es/#org","name":"Góngora Research","url":"https://gongora.es/","logo":{"@type":"ImageObject","url":"https://gongora.es/assets/img/logo.png","width":512,"height":512},"email":"angel@gongora.es","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://gongora.es/contacto","availableLanguage":["es","en"]}}]}</script>
+  <!-- /seo -->
   <meta name="theme-color" content="#060708">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
-  <script src="assets/js/core.js" defer></script>
-  <script src="assets/js/home.js" defer></script>
+  <script src="assets/js/core.js?v=20261206" defer></script>
+  <script src="assets/js/home.js?v=20261206" defer></script>
+  <script src="assets/js/sistema.js?v=20261206" defer></script>
+  <script src="assets/js/portada.js?v=20261206" defer></script>
 </head>
 <body>
 
@@ -39,13 +56,15 @@
     </div>
     <div class="hero-copy"><div class="wrap">
       <div>
+        <a class="hero-new" href="espana.html" data-reveal data-manual style="--d:.2s"><span>Nuevo</span>España, provincia a provincia: PIB, paro, inflación y quién gobierna <i>→</i></a>
         <span class="eyebrow"><b>●</b> Inteligencia económica global</span>
         <h1 class="display split" data-manual style="margin-top:22px">El pulso de la <span class="serif">economía</span> mundial.</h1>
         <p class="lede" data-reveal data-manual style="--d:.5s">Mercados, macroeconomía, comercio y geopolítica en un solo lugar.
           Datos oficiales y abiertos, modelos cuantitativos propios y un laboratorio para probar estrategias contra la historia.</p>
         <div class="hero-cta" data-reveal data-manual style="--d:.65s">
-          <a class="btn primary" href="terminal.html">Abrir terminal <span class="arr">→</span></a>
-          <a class="btn" href="laboratorio.html">Crear una estrategia</a>
+          <a class="btn primary" href="socios.html" data-socio>Hazte socio gratis <span class="arr">→</span></a>
+          <a class="btn" href="explorar.html">Explorar la web</a>
+          <a class="btn ghost" href="terminal.html">Abrir terminal</a>
         </div>
       </div>
       <div class="hero-stats" data-reveal data-manual style="--d:.8s">
@@ -62,6 +81,40 @@
     <span>Mercados</span><span class="serif">Macroeconomía</span><span>Comercio</span><span class="serif">Geopolítica</span><span>Datos</span><span class="serif">Estrategia</span>
     <span>Mercados</span><span class="serif">Macroeconomía</span><span>Comercio</span><span class="serif">Geopolítica</span><span>Datos</span><span class="serif">Estrategia</span>
   </div></div>
+
+  <!-- ============ TODA LA WEB EN UN MAPA ============ -->
+  <section class="uni" id="universo">
+    <canvas class="uni-sky" aria-hidden="true"></canvas>
+    <div class="wrap uni-grid">
+      <div class="uni-copy">
+        <span class="eyebrow"><b>●</b> Mapa de la web</span>
+        <h2 class="display split">Un universo de datos, <span class="serif">un solo núcleo.</span></h2>
+        <p class="lede" data-reveal>Nueve secciones que orbitan alrededor de lo mismo: datos oficiales, explicados. Pasa por encima de un planeta para ver qué contiene y entra donde quieras.</p>
+        <div class="uni-cta" data-reveal style="--d:.15s"><a class="btn primary" href="explorar.html">Abrir el mapa completo <span class="arr">→</span></a></div>
+        <dl class="uni-stats" data-reveal style="--d:.25s">
+          <div><dt>Secciones</dt><dd>9</dd></div><div><dt>Países</dt><dd>190+</dd></div><div><dt>Provincias</dt><dd>52</dd></div><div><dt>Series</dt><dd>200+</dd></div>
+        </dl>
+      </div>
+      <div class="uni-stage" id="uni-stage" aria-label="Mapa de la web"></div>
+    </div>
+  </section>
+
+  <!-- ============ ESPAÑA ============ -->
+  <section class="sec home-es" id="espana">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow"><b>●</b> Nuevo · se actualiza cada día</span><h2 class="display split">España, <span class="serif">provincia a provincia.</span></h2></div>
+        <div class="r"><a href="espana.html">Abrir el explorador →</a></div>
+      </div>
+      <div class="home-es-grid">
+        <div class="home-es-kpis" id="hes-kpis"></div>
+        <div class="pnl home-es-rank" data-reveal>
+          <div class="pnl-h"><span id="hes-rank-t">Tasa de paro por comunidad</span><span class="r" id="hes-rank-p"></span></div>
+          <div class="home-es-bars" id="hes-bars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ SCROLLYTELLING ============ -->
   <section class="story" id="historia">
@@ -119,22 +172,41 @@
         <a class="module" href="terminal.html" data-reveal><div class="n"><span>01</span><span class="go">↗</span></div>
           <h3>Terminal</h3><p>Divisas, bolsas, bonos, materias primas y cripto en una pantalla. Curva de tipos, matriz de cruces y gráficos al detalle.</p>
           <div class="tags"><span class="chip">FX</span><span class="chip">Tipos</span><span class="chip">Commodities</span></div></a>
-        <a class="module" href="mapa.html" data-reveal style="--d:.08s"><div class="n"><span>02</span><span class="go">↗</span></div>
+        <a class="module" href="espana.html" data-reveal style="--d:.08s"><div class="n"><span>02</span><span class="go">↗</span></div>
+          <h3>España</h3><p>PIB, paro, inflación y población de las 17 comunidades y las 50 provincias, con su presidente o alcalde y un mapa para explorarlas.</p>
+          <div class="tags"><span class="chip">INE</span><span class="chip">Provincias</span><span class="chip">Diario</span></div></a>
+        <a class="module" href="mapa.html" data-reveal style="--d:.16s"><div class="n"><span>03</span><span class="go">↗</span></div>
           <h3>Mapa económico</h3><p>Más de veinte indicadores del Banco Mundial para 200 países, con línea temporal animada desde el año 2000 y ficha de cada país.</p>
           <div class="tags"><span class="chip">PIB</span><span class="chip">Inflación</span><span class="chip">Deuda</span><span class="chip">Comercio</span></div></a>
-        <a class="module" href="transporte.html" data-reveal style="--d:.16s"><div class="n"><span>03</span><span class="go">↗</span></div>
+        <a class="module" href="transporte.html" data-reveal><div class="n"><span>04</span><span class="go">↗</span></div>
           <h3>Aviones y barcos</h3><p>Todos los aviones en vuelo, renovados normalmente cada hora, y el tráfico diario de los 28 estrechos marítimos que mueven el comercio mundial.</p>
           <div class="tags"><span class="chip">OpenSky</span><span class="chip">Suez</span><span class="chip">Ormuz</span></div></a>
-        <a class="module" href="laboratorio.html" data-reveal><div class="n"><span>04</span><span class="go">↗</span></div>
+        <a class="module" href="laboratorio.html" data-reveal style="--d:.08s"><div class="n"><span>05</span><span class="go">↗</span></div>
           <h3>Laboratorio</h3><p>Diseña tu estrategia con reglas y pruébala contra décadas de datos: porcentaje de acierto, Sharpe, drawdown y cada operación.</p>
           <div class="tags"><span class="chip">Backtesting</span><span class="chip">RSI</span><span class="chip">Medias</span></div></a>
-        <a class="module" href="datos.html" data-reveal style="--d:.08s"><div class="n"><span>05</span><span class="go">↗</span></div>
+        <a class="module" href="datos.html" data-reveal style="--d:.16s"><div class="n"><span>06</span><span class="go">↗</span></div>
           <h3>Data center</h3><p>Más de 200 series oficiales: compara hasta cinco, transfórmalas en variación anual, base 100 o puntuación z, mide sus correlaciones y descarga en CSV.</p>
           <div class="tags"><span class="chip">FRED</span><span class="chip">CSV</span></div></a>
-        <a class="module" href="informes/index.html" data-reveal style="--d:.16s"><div class="n"><span>06</span><span class="go">↗</span></div>
-          <h3>Informe semanal</h3><p>Cada viernes, lo que ha movido el mundo: mercados, bancos centrales, geopolítica y una visión propia.</p>
-          <div class="tags"><span class="chip">Research</span></div></a>
+
       </div>
+    </div>
+  </section>
+
+  <!-- ============ SOCIOS ============ -->
+  <section class="sec home-socio" id="socios">
+    <div class="wrap home-socio-card" data-reveal>
+      <canvas class="home-socio-sky" aria-hidden="true"></canvas>
+      <div class="home-socio-copy">
+        <span class="eyebrow"><b>●</b> Socios · gratis</span>
+        <h2 class="display">Informes detallados <span class="serif">de lo que quieras.</span></h2>
+        <p class="lede">Cualquier país, comunidad, provincia o activo, con su evolución, comparaciones, rankings y explicaciones. Guárdalos en tu biblioteca y descárgalos en PDF.</p>
+        <div class="hero-cta"><a class="btn primary lg" href="socios.html" data-socio>Crear mi cuenta gratis <span class="arr">→</span></a><a class="btn lg" href="dossier.html?tipo=pais&amp;ref=CHE">Ver un ejemplo</a></div>
+      </div>
+      <ul class="home-socio-list">
+        <li><b>País</b><span>Crecimiento, inflación, deuda, comercio y quién gobierna</span><a href="dossier.html?tipo=pais&amp;ref=CHE">Suiza →</a></li>
+        <li><b>España</b><span>Cada comunidad y provincia frente al resto</span><a href="dossier.html?tipo=region&amp;ref=C13">Comunidad de Madrid →</a></li>
+        <li><b>Mercados</b><span>Rentabilidad, caídas, volatilidad y años buenos y malos</span><a href="dossier.html?tipo=activo&amp;ref=fred:SP500">S&amp;P 500 →</a></li>
+      </ul>
     </div>
   </section>
 

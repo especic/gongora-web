@@ -1,11 +1,12 @@
-# Cabeceras de Cloudflare Pages
+# Cabeceras de Cloudflare (Workers con archivos estáticos)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 
-# Estilos y código: una hora en caché (los nombres no cambian entre versiones)
+# Estilos y código: una hora en caché. Los HTML los enlazan con ?v=fecha, así que al subir ese
+# número los visitantes reciben la versión nueva al momento.
 /assets/*
   Cache-Control: public, max-age=3600
 

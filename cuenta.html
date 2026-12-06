@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" data-page="cuenta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta — Góngora Research</title>
+  <meta name="description" content="Tu área de socio en Góngora Research: crea informes detallados y guárdalos en tu biblioteca.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="assets/js/core.js?v=20261206" defer></script>
+  <script src="assets/js/iso.js?v=20261206" defer></script>
+  <script src="assets/js/cuenta.js?v=20261206" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main class="acc">
+  <canvas class="acc-sky" aria-hidden="true"></canvas>
+  <section class="wrap acc-head">
+    <div class="acc-welcome alert ok" id="a-bienvenida" hidden>Tu cuenta está lista. Bienvenido a Góngora Research: empieza creando tu primer informe.</div>
+    <span class="eyebrow"><b>●</b> Área de socio</span>
+    <h1 class="display" id="a-hola">Hola.</h1>
+    <p class="lede">Crea un informe de cualquier país, comunidad o provincia de España o activo de mercado. Se construye al momento con los últimos datos oficiales.</p>
+  </section>
+
+  <!-- Nuevo informe -->
+  <section class="wrap acc-new" id="nuevo">
+    <div class="acc-new-card">
+      <div class="acc-new-h">
+        <h2>Nuevo informe</h2>
+        <div class="seg seg-lg" id="a-tipo" role="tablist">
+          <button data-v="pais" aria-pressed="true">País</button><button data-v="region" aria-pressed="false">España</button><button data-v="activo" aria-pressed="false">Mercados</button>
+        </div>
+      </div>
+      <label class="acc-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.25"/><path d="M11 11l3.5 3.5"/></svg>
+        <input class="inp" id="a-buscar" type="search" autocomplete="off" spellcheck="false" placeholder="Busca un país…" aria-label="Buscar"></label>
+      <div class="acc-opts" id="a-opciones" role="listbox"><p class="empty">Cargando…</p></div>
+      <div class="acc-sug"><span>Sugerencias</span><div id="a-sugerencias"></div></div>
+    </div>
+  </section>
+
+  <!-- Biblioteca -->
+  <section class="wrap acc-lib" id="biblioteca">
+    <div class="acc-sec-h"><h2>Tu biblioteca</h2><span id="a-n"></span></div>
+    <div class="acc-grid" id="a-informes"><p class="empty">Cargando tus informes…</p></div>
+  </section>
+
+  <!-- Cuenta -->
+  <section class="wrap acc-me">
+    <div class="acc-sec-h"><h2>Tu cuenta</h2></div>
+    <div class="acc-me-grid">
+      <dl class="acc-data" id="a-datos"></dl>
+      <div class="acc-actions">
+        <button class="btn" id="a-salir" type="button">Cerrar sesión</button>
+        <details class="acc-danger">
+          <summary>Borrar mi cuenta</summary>
+          <form class="form" id="a-borrar" novalidate>
+            <p>Se borrarán tu cuenta, tus informes guardados y tus sesiones. No se puede deshacer. Escribe <b>BORRAR</b> para confirmar.</p>
+            <input class="inp" name="confirmar" autocomplete="off" placeholder="BORRAR" aria-label="Confirmación">
+            <button class="btn danger" type="submit">Borrar definitivamente</button>
+          </form>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="shell-foot"></div>
+</body>
+</html>

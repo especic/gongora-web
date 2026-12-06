@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es" data-page="dossier">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informe detallado — Góngora Research</title>
+  <meta name="description" content="Informe detallado con datos oficiales de un país, una comunidad o provincia de España o un activo de mercado: evolución, comparaciones, rankings y explicaciones.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="assets/js/core.js?v=20261206" defer></script>
+  <script src="assets/js/iso.js?v=20261206" defer></script>
+  <script src="assets/js/dossier.js?v=20261206" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main class="dos">
+  <header class="wrap dos-head">
+    <div class="dos-kicker"><span class="eyebrow"><b>●</b> <span id="d-tipo">Informe detallado</span></span><span class="dos-id" id="d-id"></span></div>
+    <h1 class="display" id="d-titulo">Preparando el informe…</h1>
+    <p class="dos-meta" id="d-meta"></p>
+    <div class="dos-actions" id="d-acciones" hidden>
+      <button class="btn primary" id="d-guardar" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg><span>Guardar en mi biblioteca</span></button>
+      <button class="btn" id="d-pdf" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M5 7l3 3 3-3M3 12v2h10v-2"/></svg>Descargar PDF</button>
+      <button class="btn ghost" id="d-copiar" type="button">Copiar enlace</button>
+      <a class="btn ghost" href="cuenta.html#nuevo">Otro informe</a>
+    </div>
+  </header>
+
+  <section class="wrap dos-kpis" id="d-kpis" aria-label="Resumen"></section>
+  <section class="wrap dos-gov" id="d-gov" hidden></section>
+  <div class="wrap dos-index" id="d-indice" hidden></div>
+
+  <div class="dos-zona" id="d-zona">
+    <section class="wrap dos-body" id="d-cuerpo"></section>
+    <div class="gate" id="d-gate" hidden>
+      <div class="gate-card">
+        <span class="eyebrow"><b>●</b> Solo para socios · gratis</span>
+        <h2>Sigue leyendo con tu cuenta gratuita.</h2>
+        <p>El informe completo incluye la evolución de cada indicador, comparaciones, rankings y explicaciones. Crear la cuenta lleva menos de un minuto.</p>
+        <div class="gate-btns"><a class="btn primary lg" id="gate-reg" href="socios.html">Crear cuenta gratis</a><a class="btn lg" id="gate-ent" href="socios.html#entrar">Ya soy socio</a></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <p class="note dos-note" id="d-nota">Informe con fines educativos, construido automáticamente con datos públicos oficiales. No constituye asesoramiento financiero ni recomendación de inversión. Los resultados históricos no garantizan resultados futuros.</p>
+  </section>
+</main>
+<div id="shell-foot"></div>
+</body>
+</html>
