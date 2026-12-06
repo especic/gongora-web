@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-page="inicio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Góngora Research — Inteligencia económica global</title>
+  <meta name="description" content="Mercados, macroeconomía, comercio y geopolítica en tiempo real: terminal, mapa mundial, aviones y barcos en directo, laboratorio de backtesting y data center.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body>
+
+<div class="preload" aria-hidden="true">
+  <div class="preload-top"><span>Góngora Research</span><span id="pl-date"></span></div>
+  <div>
+    <div class="preload-bot"><span class="preload-n" id="pl-n">000</span><span class="preload-log" id="pl-log">Iniciando…</span></div>
+    <div class="preload-bar"><i id="pl-bar"></i></div>
+  </div>
+</div>
+
+<div id="shell-top"></div>
+
+<main>
+  <!-- ============ HERO: globo en directo ============ -->
+  <section class="hero">
+    <canvas id="globe" aria-label="Globo terráqueo con aviones en vuelo, estrechos marítimos y rutas comerciales"></canvas>
+    <div class="hero-shade"></div>
+    <div class="globe-legend">
+      <span>Aviones en vuelo · OpenSky <i style="background:var(--accent-2)"></i></span>
+      <span>Estrechos marítimos · FMI PortWatch <i style="background:var(--warn)"></i></span>
+      <span>Arrastra para girar el globo</span>
+    </div>
+    <div class="hero-copy"><div class="wrap">
+      <div>
+        <span class="eyebrow"><b>●</b> Inteligencia económica global</span>
+        <h1 class="display split" data-manual style="margin-top:22px">El pulso de la <span class="serif">economía</span> mundial.</h1>
+        <p class="lede" data-reveal data-manual style="--d:.5s">Mercados, macroeconomía, comercio y geopolítica en un solo lugar.
+          Datos oficiales y abiertos, modelos cuantitativos propios y un laboratorio para probar estrategias contra la historia.</p>
+        <div class="hero-cta" data-reveal data-manual style="--d:.65s">
+          <a class="btn primary" href="terminal.html">Abrir terminal <span class="arr">→</span></a>
+          <a class="btn" href="laboratorio.html">Crear una estrategia</a>
+        </div>
+      </div>
+      <div class="hero-stats" data-reveal data-manual style="--d:.8s">
+        <div class="hs"><div class="l"><i class="dot open"></i>Aviones en vuelo</div><div class="v" id="hs-air">—</div><div class="s" id="hs-air-s">OpenSky Network</div></div>
+        <div class="hs"><div class="l">Buques · Estrecho de Malaca</div><div class="v" id="hs-ship">—</div><div class="s" id="hs-ship-s">FMI PortWatch</div></div>
+        <div class="hs"><div class="l">EUR/USD</div><div class="v" id="hs-fx">—</div><div class="s" id="hs-fx-s">BCE</div></div>
+        <div class="hs"><div class="l">Bitcoin</div><div class="v" id="hs-btc">—</div><div class="s" id="hs-btc-s">Binance · 24 h</div></div>
+        <div class="hs"><div class="l">PIB mundial desde que llegaste</div><div class="v" id="hs-gdp">—</div><div class="s" id="hs-gdp-s">Banco Mundial</div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Mercados</span><span class="serif">Macroeconomía</span><span>Comercio</span><span class="serif">Geopolítica</span><span>Datos</span><span class="serif">Estrategia</span>
+    <span>Mercados</span><span class="serif">Macroeconomía</span><span>Comercio</span><span class="serif">Geopolítica</span><span>Datos</span><span class="serif">Estrategia</span>
+  </div></div>
+
+  <!-- ============ SCROLLYTELLING ============ -->
+  <section class="story" id="historia">
+    <div class="wrap">
+      <div class="story-steps">
+        <span class="eyebrow">Cinco gráficos para entender el mundo</span>
+        <div class="step" data-step="0">
+          <span class="n">01 / 05</span>
+          <h3>El precio del dinero.</h3>
+          <p>La rentabilidad del bono estadounidense a 10 años es la referencia sobre la que se valora casi todo: hipotecas, empresas y divisas. Más de seis décadas de historia en una línea.</p>
+          <div class="fact" id="f0"></div>
+        </div>
+        <div class="step" data-step="1">
+          <span class="n">02 / 05</span>
+          <h3>La inflación que volvió.</h3>
+          <p>Variación interanual del IPC de Estados Unidos. Tras décadas de estabilidad, la reapertura posterior a la pandemia devolvió la inflación a niveles que no se veían desde los años ochenta.</p>
+          <div class="fact" id="f1"></div>
+        </div>
+        <div class="step" data-step="2">
+          <span class="n">03 / 05</span>
+          <h3>El mar Rojo, desviado.</h3>
+          <p>Buques que cruzan cada día el canal de Suez frente a los que rodean el cabo de Buena Esperanza. A finales de 2023, los ataques a barcos en el mar Rojo obligaron a muchas navieras a rodear África.</p>
+          <div class="fact" id="f2"></div>
+        </div>
+        <div class="step" data-step="3">
+          <span class="n">04 / 05</span>
+          <h3>El refugio suizo.</h3>
+          <p>Cuántos francos suizos cuesta un euro. Cada crisis empuja capital hacia Suiza; en enero de 2015 el Banco Nacional Suizo abandonó el suelo de 1,20 y el franco se disparó en minutos.</p>
+          <div class="fact" id="f3"></div>
+        </div>
+        <div class="step" data-step="4">
+          <span class="n">05 / 05</span>
+          <h3>Petróleo: el precio de todo.</h3>
+          <p>El Brent marca el coste de la energía, del transporte y, en última instancia, de la inflación. Sus picos y desplomes resumen guerras, recesiones y cambios de régimen en la OPEP.</p>
+          <div class="fact" id="f4"></div>
+        </div>
+      </div>
+      <div class="story-stage">
+        <div class="stage-card">
+          <div class="pnl-h"><b id="stage-t">Bono EE. UU. 10 años</b><span class="r" id="stage-s">FRED</span></div>
+          <div class="pnl-b"><div id="stage" style="height:min(56vh,480px)"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MÓDULOS ============ -->
+  <section class="sec" id="modulos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">La plataforma</span><h2 class="display split">Seis herramientas, <span class="serif">un solo mundo.</span></h2></div>
+        <div class="r">Pulsa <span class="kbd">⌘K</span> en cualquier página<br>para buscar entre todas las series y activos.</div>
+      </div>
+      <div class="modules">
+        <a class="module" href="terminal.html" data-reveal><div class="n"><span>01</span><span class="go">↗</span></div>
+          <h3>Terminal</h3><p>Divisas, bolsas, bonos, materias primas y cripto en una pantalla. Curva de tipos, matriz de cruces y gráficos al detalle.</p>
+          <div class="tags"><span class="chip">FX</span><span class="chip">Tipos</span><span class="chip">Commodities</span></div></a>
+        <a class="module" href="mapa.html" data-reveal style="--d:.08s"><div class="n"><span>02</span><span class="go">↗</span></div>
+          <h3>Mapa económico</h3><p>Más de veinte indicadores del Banco Mundial para 200 países, con línea temporal animada desde el año 2000 y ficha de cada país.</p>
+          <div class="tags"><span class="chip">PIB</span><span class="chip">Inflación</span><span class="chip">Deuda</span><span class="chip">Comercio</span></div></a>
+        <a class="module" href="transporte.html" data-reveal style="--d:.16s"><div class="n"><span>03</span><span class="go">↗</span></div>
+          <h3>Aviones y barcos</h3><p>Todos los aviones en vuelo ahora mismo y el tráfico diario de los 28 estrechos marítimos que mueven el comercio mundial.</p>
+          <div class="tags"><span class="chip live">En directo</span><span class="chip">Suez</span><span class="chip">Ormuz</span></div></a>
+        <a class="module" href="laboratorio.html" data-reveal><div class="n"><span>04</span><span class="go">↗</span></div>
+          <h3>Laboratorio</h3><p>Diseña tu estrategia con reglas y pruébala contra décadas de datos: porcentaje de acierto, Sharpe, drawdown y cada operación.</p>
+          <div class="tags"><span class="chip">Backtesting</span><span class="chip">RSI</span><span class="chip">Medias</span></div></a>
+        <a class="module" href="datos.html" data-reveal style="--d:.08s"><div class="n"><span>05</span><span class="go">↗</span></div>
+          <h3>Data center</h3><p>Más de 200 series oficiales: compara hasta cinco, transfórmalas en variación anual, base 100 o puntuación z, mide sus correlaciones y descarga en CSV.</p>
+          <div class="tags"><span class="chip">FRED</span><span class="chip">CSV</span></div></a>
+        <a class="module" href="informes/index.html" data-reveal style="--d:.16s"><div class="n"><span>06</span><span class="go">↗</span></div>
+          <h3>Informe semanal</h3><p>Cada viernes, lo que ha movido el mundo: mercados, bancos centrales, geopolítica y una visión propia.</p>
+          <div class="tags"><span class="chip">Research</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AGENDA ============ -->
+  <section class="sec" id="agenda">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Research</span><h2 class="display split">Agenda de <span class="serif">investigación.</span></h2></div>
+        <div class="r"><a href="informes/index.html">Archivo de informes →</a></div>
+      </div>
+      <div class="tbl-wrap" data-reveal>
+        <table class="data">
+          <thead><tr><th class="l">Nº</th><th class="l">Tema</th><th class="l">Área</th><th class="l">Datos</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr class="click" onclick="location.href='informes/plantilla-semanal.html'"><td class="l">01</td><td class="name">Informe semanal: la semana en cinco minutos</td><td class="l muted">Mercados</td><td class="l muted">BCE · FRED</td><td><span class="chip live">En preparación</span></td></tr>
+            <tr><td class="l">02</td><td class="name">El franco suizo: anatomía de un activo refugio</td><td class="l muted">Divisas</td><td class="l muted">BCE · BNS</td><td><span class="chip">Planificado</span></td></tr>
+            <tr><td class="l">03</td><td class="name">Ginebra y las reglas del comercio mundial</td><td class="l muted">Geopolítica</td><td class="l muted">OMC · Banco Mundial</td><td><span class="chip">Planificado</span></td></tr>
+            <tr><td class="l">04</td><td class="name">Cómo gana dinero una casa de trading de materias primas</td><td class="l muted">Micro</td><td class="l muted">Informes anuales</td><td><span class="chip">Planificado</span></td></tr>
+            <tr><td class="l">05</td><td class="name">Mar Rojo: el coste económico de un desvío</td><td class="l muted">Comercio</td><td class="l muted">FMI PortWatch</td><td><span class="chip">Planificado</span></td></tr>
+            <tr><td class="l">06</td><td class="name">¿Funciona el momentum en divisas? 25 años de backtesting</td><td class="l muted">Cuantitativo</td><td class="l muted">BCE</td><td><span class="chip">Planificado</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="shell-foot"></div>
+</body>
+</html>

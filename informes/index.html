@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" data-page="informes" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informes — Góngora Research</title>
+  <meta name="description" content="Archivo del informe semanal: mercados, datos macroeconómicos, bancos centrales, geopolítica y una visión propia.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="../assets/js/core.js" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main>
+  <section class="mod-head">
+    <span class="mod-index">06 / 07 — INFORMES</span>
+    <div class="wrap">
+      <div><span class="eyebrow"><b>●</b> Publicación semanal</span><h1 class="display split">Informe <span class="serif">semanal.</span></h1></div>
+      <div>
+        <p class="lede" data-reveal>Cada viernes: mercados, datos macroeconómicos, bancos centrales, geopolítica y una visión propia para la semana siguiente. Las tablas de mercado se calculan con datos oficiales al cierre de cada semana.</p>
+        <div class="kpis" style="--n:3" data-reveal>
+          <div class="kpi"><div class="l">Publicados</div><div class="v" id="k-pub">—</div><div class="s">informes en el archivo</div></div>
+          <div class="kpi"><div class="l">Periodicidad</div><div class="v">Viernes</div><div class="s">cierre de mercados de EE. UU.</div></div>
+          <div class="kpi"><div class="l">Secciones</div><div class="v">7</div><div class="s">de mercados a visión propia</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-top:12px">
+    <!-- Añade cada informe nuevo arriba del todo, copiando el bloque <a>…</a> -->
+    <div class="archive" id="archive">
+      <a href="plantilla-semanal.html">
+        <span class="no">Nº 01</span>
+        <div>
+          <h3><span class="fill">Titular del informe</span></h3>
+          <p><span class="fill">Entradilla de una línea.</span></p>
+        </div>
+        <time datetime="2026-12-04">4 dic 2026</time>
+      </a>
+    </div>
+
+    <div class="grid t-grid" style="margin-top:72px">
+      <section class="s4"><div class="pnl-h"><span>Método</span></div><div class="pnl-b method"><b>01</b><p>Las cifras de mercado salen de FRED, el BCE y Binance, con cierre fijo en la fecha del informe: lo que se publica no cambia después.</p></div></section>
+      <section class="s4"><div class="pnl-h"><span>Estructura</span></div><div class="pnl-b method"><b>02</b><p>Resumen en 30 segundos, mercados, datos macro, bancos centrales, tema de la semana, geopolítica, agenda y visión propia.</p></div></section>
+      <section class="s4"><div class="pnl-h"><span>Herramientas</span></div><div class="pnl-b method"><b>03</b><p>Los gráficos y comparaciones se preparan en el <a href="../datos.html">data center</a> y la <a href="../terminal.html">terminal</a>; las ideas cuantitativas se prueban en el <a href="../laboratorio.html">laboratorio</a>.</p></div></section>
+    </div>
+    <p class="note">Contenido con fines educativos que refleja opiniones personales. No constituye asesoramiento financiero ni recomendación de inversión.</p>
+  </div>
+</main>
+<div id="shell-foot"></div>
+<script>document.addEventListener("DOMContentLoaded", () => { const n = document.querySelectorAll("#archive > a").length; document.getElementById("k-pub").textContent = String(n).padStart(2, "0"); });</script>
+</body>
+</html>

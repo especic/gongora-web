@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es" data-page="terminal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terminal — Góngora Research</title>
+  <meta name="description" content="Terminal de mercados: divisas, bolsas, bonos, materias primas y criptoactivos con datos oficiales.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/terminal.js" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main>
+  <section class="mod-head">
+    <span class="mod-index">01 / 07 — TERMINAL</span>
+    <div class="wrap">
+      <div><span class="eyebrow"><b>●</b> Mercados globales</span><h1 class="display split">Terminal <span class="serif">de mercados.</span></h1></div>
+      <div>
+        <p class="lede" data-reveal>Divisas, bolsas, tipos de interés, crédito, materias primas y criptoactivos. Escribe un código en la línea de comandos o pulsa cualquier fila para analizarla.</p>
+        <div class="kpis" style="--n:4;--d:.1s" data-reveal>
+          <div class="kpi"><div class="l">Bolsas abiertas</div><div class="v" id="k-open">—</div><div class="s" id="k-open-s">de 5 principales</div></div>
+          <div class="kpi"><div class="l">Pendiente 10a−2a</div><div class="v" id="k-curve">—</div><div class="s" id="k-curve-s">EE. UU.</div></div>
+          <div class="kpi"><div class="l">VIX</div><div class="v" id="k-vix">—</div><div class="s" id="k-vix-s">Volatilidad implícita</div></div>
+          <div class="kpi"><div class="l">High yield</div><div class="v" id="k-hy">—</div><div class="s" id="k-hy-s">Diferencial EE. UU.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-top:28px">
+    <form class="term-cmd" id="cmd" autocomplete="off">
+      <span class="prompt">GÓNGORA&gt;</span>
+      <input id="cmd-in" list="cmd-list" placeholder="EURUSD, NASDAQCOM, BTCUSDT, DGS10, DCOILBRENTEU…" aria-label="Línea de comandos: código del activo" spellcheck="false">
+      <datalist id="cmd-list"></datalist>
+      <button class="btn sm accent" type="submit">GO <span class="arr">→</span></button>
+    </form>
+
+    <div class="grid t-grid">
+      <!-- Gráfico principal -->
+      <section class="s8" id="main">
+        <div class="pnl-h"><span id="q-code">—</span>
+          <div class="seg" id="ranges">
+            <button data-r="30">1M</button><button data-r="91">3M</button><button data-r="182">6M</button><button data-r="365" aria-pressed="true">1A</button><button data-r="1826">5A</button><button data-r="3652">10A</button><button data-r="0">MÁX</button>
+          </div>
+        </div>
+        <div class="quote">
+          <div><div class="q-name" id="q-name">Cargando…</div><div class="q-px"><span id="q-px">—</span><span id="q-ch" class="q-ch">—</span></div></div>
+          <div class="q-stats" id="q-stats"></div>
+        </div>
+        <div class="pnl-b" style="padding-top:0"><div id="q-chart"></div></div>
+        <div class="pnl-f" id="q-src">—</div>
+      </section>
+
+      <!-- Lista de seguimiento -->
+      <aside class="s4" id="watch">
+        <div class="pnl-h"><span>Seguimiento</span><span class="r">1 día · 30 sesiones</span></div>
+        <div class="tbl-wrap" style="max-height:620px"><table class="data" id="wl"><tbody><tr><td class="loading">Cargando cotizaciones</td></tr></tbody></table></div>
+      </aside>
+
+      <!-- Matriz de rendimientos -->
+      <section class="s12">
+        <div class="pnl-h"><span>Matriz de rendimientos</span><span class="r">Variación por horizonte · clic en la cabecera para ordenar</span></div>
+        <div class="tbl-wrap"><table class="data heat" id="perf"><tbody><tr><td class="loading">Calculando</td></tr></tbody></table></div>
+      </section>
+
+      <!-- Curva de tipos -->
+      <section class="s4">
+        <div class="pnl-h"><span>Curva de tipos · EE. UU.</span><span class="r">Tesoro · FRED</span></div>
+        <div class="pnl-b"><div id="curve"></div></div>
+        <div class="pnl-f" id="curve-f">Rentabilidad por plazo hoy, hace 1 año y hace 2 años.</div>
+      </section>
+
+      <!-- Matriz de divisas -->
+      <section class="s4">
+        <div class="pnl-h"><span>Cruces de divisas</span><span class="r" id="fx-asof">BCE</span></div>
+        <div class="pnl-b"><div id="fxm"></div></div>
+        <div class="pnl-f">Variación diaria de la divisa de la fila frente a la de la columna.</div>
+      </section>
+
+      <!-- Bonos soberanos -->
+      <section class="s4">
+        <div class="pnl-h"><span>Bonos soberanos · 10 años</span><span class="r">OCDE · FRED</span></div>
+        <div class="tbl-wrap"><table class="data" id="sov"><tbody><tr><td class="loading">Cargando</td></tr></tbody></table></div>
+        <div class="pnl-f">Diferencial frente al Bund alemán en puntos básicos. Datos mensuales salvo EE. UU. (diario).</div>
+      </section>
+
+      <!-- Riesgo -->
+      <section class="s6">
+        <div class="pnl-h"><span>Termómetro de riesgo</span><span class="r">VIX · diferenciales de crédito</span></div>
+        <div class="pnl-b"><div id="risk"></div></div>
+      </section>
+
+      <!-- Sesiones -->
+      <section class="s6">
+        <div class="pnl-h"><span>Sesiones bursátiles</span><span class="r">Hora local · horario estándar</span></div>
+        <div class="tbl-wrap" id="sessions"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="shell-foot"></div>
+</body>
+</html>

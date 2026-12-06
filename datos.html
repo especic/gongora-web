@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" data-page="datos">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data center — Góngora Research</title>
+  <meta name="description" content="Más de 200 series económicas y financieras oficiales (FRED, BCE, FMI, Eurostat, OCDE, Binance) para explorar, comparar, transformar y descargar.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/datos.js" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main>
+  <section class="mod-head">
+    <span class="mod-index">05 / 07 — DATA CENTER</span>
+    <div class="wrap">
+      <div><span class="eyebrow"><b>●</b> Banco de datos</span><h1 class="display split">Data <span class="serif">center.</span></h1></div>
+      <div>
+        <p class="lede" data-reveal>Series oficiales de bancos centrales, organismos estadísticos y mercados en un solo lugar. Compara hasta cinco a la vez, transfórmalas y descarga exactamente lo que ves.</p>
+        <div class="kpis" style="--n:4" data-reveal>
+          <div class="kpi"><div class="l">Series</div><div class="v" id="k-n">—</div><div class="s" id="k-n-s">—</div></div>
+          <div class="kpi"><div class="l">Observaciones</div><div class="v" id="k-obs">—</div><div class="s">solo series FRED</div></div>
+          <div class="kpi"><div class="l">Dato más antiguo</div><div class="v" id="k-old">—</div><div class="s" id="k-old-s">—</div></div>
+          <div class="kpi"><div class="l">Actualizado</div><div class="v" id="k-upd">—</div><div class="s" id="k-upd-s">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Explorador ===== -->
+  <div class="wrap" style="padding-top:28px">
+    <div class="grid dc-grid">
+      <aside class="dc-side">
+        <div class="pnl-h"><span>Catálogo</span><span class="r" id="side-n"></span></div>
+        <div class="dc-search"><input class="input" id="q" type="search" placeholder="Buscar: paro, Brent, Suiza, DGS10…" autocomplete="off" spellcheck="false" aria-label="Buscar series"></div>
+        <div class="dc-list" id="list"></div>
+      </aside>
+      <section class="dc-main">
+        <div class="pnl-h"><span>Explorador</span><span class="r">Hasta 5 series · pulsa en el catálogo para añadir o quitar</span></div>
+        <div class="dc-sel" id="sel"></div>
+        <div class="dc-tools">
+          <div class="seg" id="mode" role="group" aria-label="Transformación">
+            <button data-m="lvl" aria-pressed="true">Nivel</button><button data-m="yoy">Interanual</button><button data-m="b100">Base 100</button><button data-m="z">Puntuación z</button>
+          </div>
+          <div class="seg" id="range" role="group" aria-label="Periodo">
+            <button data-y="1">1A</button><button data-y="5">5A</button><button data-y="10">10A</button><button data-y="20" aria-pressed="true">20A</button><button data-y="0">Máx.</button>
+          </div>
+          <div class="seg" id="scale" role="group" aria-label="Escala"><button data-l="0" aria-pressed="true">Lineal</button><button data-l="1">Log.</button></div>
+          <button class="chip" id="rec" aria-pressed="true" type="button">Recesiones NBER</button>
+          <button class="btn sm" id="csv" type="button">Descargar CSV</button>
+        </div>
+        <div class="dc-note" id="note"></div>
+        <div class="dc-chart"><div id="chart"></div></div>
+        <div class="pnl-f" id="chart-f">Sombreado: recesiones de EE. UU. según el NBER. Interanual: variación porcentual a 12 meses; en tipos y diferenciales, cambio en puntos porcentuales. Puntuación z: desviaciones típicas respecto a la media del periodo visible.</div>
+      </section>
+    </div>
+
+    <div class="grid t-grid" style="margin-top:24px">
+      <section class="s8">
+        <div class="pnl-h"><span>Estadísticas</span><span class="r">Calculadas sobre la historia completa de cada serie</span></div>
+        <div class="tbl-wrap"><table class="data" id="stats"></table></div>
+      </section>
+      <section class="s4">
+        <div class="pnl-h"><span>Correlación</span><span class="r" id="corr-s">Variaciones mensuales · periodo visible</span></div>
+        <div class="pnl-b" id="corr"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== Muro de datos ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow"><b>●</b> Muro de datos</span><h2 class="display split">¿Dónde está cada serie <span class="serif">frente a su propia historia?</span></h2></div>
+        <div class="r">Cada casilla es una serie.<br>El color indica el percentil del último dato<br>dentro de toda su historia.</div>
+      </div>
+      <div class="wall-leg" data-reveal><span>Mínimo histórico</span><i></i><span>Máximo histórico</span><span class="muted" id="wall-n"></span></div>
+      <div class="wall" id="wall"></div>
+    </div>
+  </section>
+
+  <!-- ===== Catálogo completo ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow"><b>●</b> Inventario</span><h2 class="display split">Catálogo <span class="serif">completo.</span></h2></div>
+        <div class="r" id="inv-r">Origen, frecuencia, cobertura y estado<br>de cada serie del banco de datos.</div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr">
+        <section>
+          <div class="pnl-h"><div class="page-tools"><select class="select" id="f-cat" style="width:auto;min-width:220px" aria-label="Filtrar por categoría"></select><input class="input" id="f-q" type="search" placeholder="Filtrar…" style="width:200px" aria-label="Filtrar el catálogo"></div><span class="r" id="inv-n"></span></div>
+          <div class="tbl-wrap" style="max-height:720px"><table class="data" id="inv"></table></div>
+        </section>
+      </div>
+      <p class="note">Fuentes: FRED (Reserva Federal de St. Louis), que redistribuye datos de BEA, BLS, Census Bureau, Tesoro de EE. UU., Reserva Federal, BCE, Eurostat, OCDE, FMI, Banco Mundial, Cboe, ICE Data Indices y otros organismos indicados en cada serie; Banco Central Europeo (tipos de referencia, vía Frankfurter); Binance (cierres diarios UTC). Las series de FRED se descargan con <span class="mono">scripts/actualizar_datos.py</span>. Algunas series de la OCDE han dejado de actualizarse; se marcan como «sin datos nuevos». Información con fines educativos; no constituye asesoramiento financiero.</p>
+    </div>
+  </section>
+</main>
+<div id="shell-foot"></div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-page="informes" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    CÓMO PUBLICAR UN INFORME
+    1. Copia este archivo como "2026-semana-49.html".
+    2. Cambia data-semana (más abajo, en <article>) por el viernes de cierre: la tabla
+       de mercados y los gráficos se calculan solos con los datos hasta ese día.
+    3. Sustituye cada zona resaltada en azul (.fill) por tu texto y borra la clase.
+    4. Añade el informe arriba del todo en informes/index.html.
+  -->
+  <title>Informe semanal nº 1 — Góngora Research</title>
+  <meta name="description" content="Informe semanal de mercados, macroeconomía, bancos centrales y geopolítica.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/informe.js" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main>
+  <header class="article-head">
+    <div class="wrap"><div class="inner">
+      <span class="eyebrow"><b>●</b> Informe semanal · Nº 01</span>
+      <h1 class="display"><span class="fill">Titular que resuma la semana en una frase</span></h1>
+      <p class="dek"><span class="fill">Entradilla de dos líneas: qué ha pasado y por qué le importa al lector.</span></p>
+      <div class="byline">
+        <span>Por <b><span class="fill">[Nombre] Góngora</span></b></span>
+        <span>Cierre <b>4 dic 2026</b></span>
+        <span>Lectura <b>6 min</b></span>
+      </div>
+    </div></div>
+  </header>
+
+  <div class="wrap article-body">
+    <nav class="toc" aria-label="Índice">
+      <h4>En este informe</h4>
+      <a href="#resumen">Resumen</a>
+      <a href="#mercados">01 · Mercados</a>
+      <a href="#macro">02 · Datos macro</a>
+      <a href="#bancos">03 · Bancos centrales</a>
+      <a href="#tema">04 · Tema de la semana</a>
+      <a href="#geo">05 · Geopolítica</a>
+      <a href="#agenda">06 · Agenda</a>
+      <a href="#vision">07 · Mi visión</a>
+    </nav>
+
+    <article class="prose" data-semana="2026-12-04">
+      <div class="summary" id="resumen">
+        <span class="eyebrow"><b>●</b> En 30 segundos</span>
+        <ol>
+          <li><span class="fill">Lo más importante de la semana: un dato, una decisión, un movimiento.</span></li>
+          <li><span class="fill">Segundo punto clave.</span></li>
+          <li><span class="fill">Tercer punto clave.</span></li>
+        </ol>
+      </div>
+
+      <h2 id="mercados"><span class="n">01</span>Mercados</h2>
+      <p>Cierre de la semana y variación frente a la semana anterior y al cierre del año pasado. La tabla se calcula automáticamente con datos oficiales.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Activo</th><th class="r">Cierre</th><th class="r">Semana</th><th class="r">Año</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="4">Renta variable</td></tr>
+            <tr data-s="fred:SP500"><td>S&amp;P 500</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:NASDAQCOM"><td>Nasdaq Composite</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:DJIA"><td>Dow Jones</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:NIKKEI225"><td>Nikkei 225</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:VIXCLS" data-k="pt"><td>VIX · puntos</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr class="grp"><td colspan="4">Bonos de EE. UU. · rentabilidad</td></tr>
+            <tr data-s="fred:DGS2" data-k="pb"><td>2 años</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:DGS10" data-k="pb"><td>10 años</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:DGS30" data-k="pb"><td>30 años</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:T10Y2Y" data-k="pb" data-u="pp"><td>Pendiente 10 años − 2 años</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:BAMLH0A0HYM2" data-k="pb" data-u="pp"><td>Diferencial high yield</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr class="grp"><td colspan="4">Divisas · BCE</td></tr>
+            <tr data-s="fx:EURUSD"><td>EUR/USD</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fx:EURCHF"><td>EUR/CHF</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fx:USDJPY"><td>USD/JPY</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr class="grp"><td colspan="4">Materias primas y cripto</td></tr>
+            <tr data-s="fred:DCOILBRENTEU"><td>Brent · $/barril</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="fred:DHHNGSP"><td>Gas Henry Hub · $/MMBtu</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="bn:PAXGUSDT"><td>Oro tokenizado (PAXG) · USDT</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+            <tr data-s="bn:BTCUSDT"><td>Bitcoin · USDT</td><td class="r">…</td><td class="r"></td><td class="r"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src" data-semana-nota></p>
+      <p><span class="fill">Dos o tres frases: ¿qué explica los movimientos? ¿Algún activo se salió de lo normal?</span></p>
+
+      <h2 id="macro"><span class="n">02</span>Datos macroeconómicos</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>País</th><th>Indicador</th><th class="r">Dato</th><th class="r">Previsión</th><th class="r">Anterior</th></tr></thead>
+          <tbody>
+            <tr><td><span class="fill">EE. UU.</span></td><td><span class="fill">IPC interanual</span></td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+            <tr><td><span class="fill">Eurozona</span></td><td><span class="fill">PMI manufacturero</span></td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+            <tr><td><span class="fill">Suiza</span></td><td><span class="fill">IPC interanual</span></td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="fill">¿Qué dato sorprendió, por encima o por debajo de lo esperado, y por qué importa?</span></p>
+
+      <h2 id="bancos"><span class="n">03</span>Bancos centrales</h2>
+      <p><span class="fill">Decisiones o discursos de la Fed, el BCE, el Banco Nacional Suizo o el Banco de Inglaterra. Si no hubo reunión: ¿qué descuenta el mercado para la próxima?</span></p>
+      <div class="fig" data-chart="fred:DGS2" data-meses="12" data-titulo="Bono de EE. UU. a 2 años · %" data-fuente="Fuente: FRED · Tesoro de EE. UU."></div>
+
+      <h2 id="tema"><span class="n">04</span>Tema de la semana</h2>
+      <p><span class="fill">Un tema en profundidad (300–500 palabras): contexto, datos y consecuencias. Ejemplos: un conflicto comercial, una crisis de deuda, una decisión de la OMC, un movimiento fuerte del petróleo.</span></p>
+      <div class="fig" data-chart="fred:DCOILBRENTEU" data-meses="12" data-titulo="Petróleo Brent · $/barril" data-fuente="Fuente: FRED · EIA"></div>
+
+      <h2 id="geo"><span class="n">05</span>Geopolítica y relaciones internacionales</h2>
+      <p><span class="fill">Noticias internacionales con impacto económico: sanciones, acuerdos comerciales, elecciones, cumbres de la ONU o el G20.</span></p>
+
+      <h2 id="agenda"><span class="n">06</span>Agenda de la próxima semana</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Día</th><th>Evento</th><th>Por qué importa</th></tr></thead>
+          <tbody>
+            <tr><td>Lun</td><td><span class="fill">—</span></td><td><span class="fill">—</span></td></tr>
+            <tr><td>Mié</td><td><span class="fill">—</span></td><td><span class="fill">—</span></td></tr>
+            <tr><td>Vie</td><td><span class="fill">—</span></td><td><span class="fill">—</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="vision"><span class="n">07</span>Mi visión</h2>
+      <p><span class="fill">Tu interpretación: qué crees que va a pasar y qué te haría cambiar de opinión. Es la parte que más valora un lector o un reclutador.</span></p>
+
+      <h3>Fuentes</h3>
+      <p class="src"><span class="fill">FRED, BCE, Eurostat, INE, Banco Mundial, FMI… Cita de dónde sale cada dato.</span></p>
+
+      <p class="note">Este informe tiene fines educativos y refleja opiniones personales. No constituye asesoramiento financiero ni recomendación de compra o venta de ningún activo.</p>
+    </article>
+  </div>
+</main>
+<div id="shell-foot"></div>
+</body>
+</html>

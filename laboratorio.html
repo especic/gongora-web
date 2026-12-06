@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es" data-page="laboratorio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio de backtesting — Góngora Research</title>
+  <meta name="description" content="Crea tus propias estrategias de trading con reglas y pruébalas contra décadas de datos históricos: porcentaje de acierto, Sharpe, drawdown y cada operación.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/laboratorio.js" defer></script>
+</head>
+<body>
+<div id="shell-top"></div>
+<main>
+  <section class="mod-head">
+    <span class="mod-index">04 / 07 — LABORATORIO</span>
+    <div class="wrap">
+      <div><span class="eyebrow"><b>●</b> Backtesting cuantitativo</span><h1 class="display split">Laboratorio <span class="serif">de estrategias.</span></h1></div>
+      <div>
+        <p class="lede" data-reveal>Define reglas de entrada y salida con indicadores técnicos, elige un activo y un periodo, y comprueba cómo se habría comportado tu estrategia frente a comprar y mantener. Todo se calcula en tu navegador.</p>
+        <div class="kpis" style="--n:4" data-reveal>
+          <div class="kpi"><div class="l">Activos</div><div class="v" id="k-assets">—</div><div class="s">FRED · BCE · Binance</div></div>
+          <div class="kpi"><div class="l">Indicadores</div><div class="v">11</div><div class="s">combinables sin límite</div></div>
+          <div class="kpi"><div class="l">Historia máx.</div><div class="v" id="k-hist">—</div><div class="s" id="k-hist-s">—</div></div>
+          <div class="kpi"><div class="l">Métricas</div><div class="v">17</div><div class="s">+ dentro/fuera de muestra</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-top:28px">
+    <div class="grid lab-grid">
+      <!-- ===== Constructor ===== -->
+      <aside class="builder">
+        <div class="pnl-h"><span>Constructor</span><span class="r">Paso 1 · define las reglas</span></div>
+        <div class="b-sec">
+          <label class="field"><span>Plantilla</span><select class="select" id="preset"></select></label>
+          <label class="field"><span>Activo</span><select class="select" id="asset"></select></label>
+          <div class="row2">
+            <label class="field"><span>Desde</span><input class="input" type="date" id="from" value="2000-01-01"></label>
+            <label class="field"><span>Hasta</span><input class="input" type="date" id="to"></label>
+          </div>
+        </div>
+        <div class="b-sec">
+          <div class="b-t"><span>Entrada</span><em>se cumplen <b>todas</b></em></div>
+          <div id="entry" class="rules"></div>
+          <button class="btn ghost sm add" data-add="entry">+ Añadir condición</button>
+        </div>
+        <div class="b-sec">
+          <div class="b-t"><span>Salida</span><em>se cumple <b>alguna</b></em></div>
+          <div id="exit" class="rules"></div>
+          <button class="btn ghost sm add" data-add="exit">+ Añadir condición</button>
+        </div>
+        <div class="b-sec">
+          <div class="b-t"><span>Posición y riesgo</span></div>
+          <label class="field"><span>Dirección</span><select class="select" id="side"><option value="long">Solo largos (comprar)</option><option value="ls">Largo / corto (la salida abre un corto)</option></select></label>
+          <div class="row2">
+            <label class="field"><span>Stop loss %</span><input class="input" type="number" id="sl" value="0" min="0" step="0.5"></label>
+            <label class="field"><span>Take profit %</span><input class="input" type="number" id="tp" value="0" min="0" step="0.5"></label>
+          </div>
+          <div class="row2">
+            <label class="field"><span>Costes · pb/operación</span><input class="input" type="number" id="fee" value="10" min="0" step="1"></label>
+            <label class="field"><span>Capital inicial</span><input class="input" type="number" id="cap" value="10000" min="1" step="1000"></label>
+          </div>
+          <label class="field"><span>Fuera de muestra · últimos <b id="oos-v">30</b>%</span><input type="range" id="oos" min="0" max="50" value="30" step="5"></label>
+        </div>
+        <div class="b-sec b-run">
+          <button class="btn accent" id="run" style="width:100%">Ejecutar backtest <span class="arr">→</span></button>
+          <div class="row2"><button class="btn sm" id="save">Guardar</button><button class="btn sm" id="code-btn">Ver en Python</button></div>
+          <div id="saved" class="saved"></div>
+        </div>
+        <div class="pnl-f">Señales con el cierre del día y ejecución al cierre siguiente: sin mirar al futuro. Stop y take profit se comprueban con el cierre y se ejecutan al cierre siguiente, así que la pérdida real puede superar el stop. Sharpe y Sortino con tipo libre de riesgo 0.</div>
+      </aside>
+
+      <!-- ===== Resultados ===== -->
+      <section class="results">
+        <div class="pnl-h"><span id="r-title">Resultados</span><span class="r" id="r-sub">Paso 2 · ejecuta el backtest</span></div>
+        <div class="r-kpis" id="r-kpis"></div>
+        <div class="r-block">
+          <div class="r-bh"><span class="mini-t" style="margin:0" id="eq-t">Evolución del capital</span><div class="seg" id="eq-scale"><button data-l="0" aria-pressed="true">Lineal</button><button data-l="1">Logarítmica</button></div></div>
+          <div id="eq"></div>
+        </div>
+        <div class="r-block"><div class="mini-t">Drawdown · caída desde máximos</div><div id="dd"></div></div>
+        <div class="r-block"><div class="mini-t">Precio y operaciones <span class="muted">· ▲ entrada · ▼ salida</span></div><div id="px"></div></div>
+        <div class="r-block" id="code-box" hidden><div class="mini-t">Estrategia equivalente en Python · pandas</div><pre class="code" id="code"></pre></div>
+      </section>
+    </div>
+
+    <div class="grid t-grid" style="margin-top:24px">
+      <section class="s6">
+        <div class="pnl-h"><span>Métricas comparadas</span><span class="r">Estrategia frente a comprar y mantener</span></div>
+        <div class="tbl-wrap"><table class="data" id="cmp"></table></div>
+      </section>
+      <section class="s6">
+        <div class="pnl-h"><span>Rentabilidad mensual</span><span class="r">Estrategia · %</span></div>
+        <div class="tbl-wrap"><table class="data heat mret" id="mret"></table></div>
+      </section>
+      <section class="s12">
+        <div class="pnl-h"><span>Registro de operaciones</span><div class="page-tools"><span class="r" id="tr-n"></span><button class="btn sm" id="csv">Descargar CSV</button></div></div>
+        <div class="tbl-wrap" style="max-height:460px"><table class="data" id="trades"></table></div>
+      </section>
+    </div>
+    <p class="note">Aviso: un backtest muestra cómo se habría comportado una regla en el pasado con datos de cierre diarios; no tiene en cuenta liquidez, horquillas reales, impuestos ni cambios de régimen, y no predice resultados futuros. Herramienta educativa; no constituye asesoramiento financiero.</p>
+  </div>
+</main>
+<div id="shell-foot"></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+
+# Cloudflare (pruebas locales con wrangler; .dev.vars guarda claves: nunca se sube)
+.wrangler/
+.dev.vars
+node_modules/
