@@ -134,16 +134,26 @@ Cosas que conviene saber:
 
 ## Dejar Shopify y apuntar gongora.es a la nueva web
 
-- Para usar `gongora.es` con un Worker, el dominio tiene que estar gestionado por Cloudflare:
-  Cloudflare → **Add a domain** → `gongora.es` (plan Free) y cambia los *nameservers* en el
-  sitio donde compraste el dominio por los dos que te indique Cloudflare.
-- Si compraste el dominio **en Shopify**, lo normal es que Shopify no deje cambiar los
-  nameservers: en ese caso hay que transferirlo a otro registrador (por ejemplo, Cloudflare Registrar) desde Shopify →
-  Configuración → Dominios → Transferir.
-- Cuando el dominio esté activo en Cloudflare: Worker → Settings → **Domains & Routes** →
-  Add → Custom domain → `gongora.es`, y otra vez con `www.gongora.es`. El certificado
-  HTTPS se crea solo.
-- Antes de cancelar Shopify, comprueba que la web nueva ya funciona en gongora.es.
+`gongora.es` está registrado en Shopify. Sus DNS actuales (servidores `ns-cloud-c*.googledomains.com`)
+tienen la tienda de Shopify y el correo de Google Workspace (registro MX `smtp.google.com`).
+
+1. Cloudflare → **Add a domain** → `gongora.es` (plan Free). Cloudflare copia los registros
+   actuales. En **DNS → Records** comprueba que están, como mínimo:
+   - `MX  gongora.es → smtp.google.com` (prioridad 1). Sin él deja de llegar el correo.
+   - `TXT gongora.es → google-site-verification=…`
+   - Los de Shopify (`A`, `AAAA` y `CNAME www → shops.myshopify.com`), en modo **DNS only**
+     (nube gris) mientras la tienda siga activa.
+2. Shopify → Configuración → Dominios → `gongora.es` → servidores de nombres personalizados:
+   pon los dos que indica Cloudflare. Cloudflare Registrar no admite dominios `.es`, así que no
+   intentes transferirlo a Cloudflare; si algún día quieres sacarlo de Shopify, tendrá que ser
+   a otro registrador que admita `.es`.
+3. Espera a que Cloudflare marque el dominio como **Active** (en `.es` puede tardar horas).
+4. Para cambiar a la web nueva: borra en Cloudflare los registros `A`, `AAAA` y `CNAME www` de
+   Shopify y en el Worker → Settings → **Domains & Routes** → Add → Custom domain añade
+   `gongora.es` y `www.gongora.es`. El certificado HTTPS se crea solo. No toques el MX.
+5. Antes de cancelar Shopify, comprueba que la web nueva funciona en gongora.es y que el
+   dominio no depende de la suscripción de Shopify (los dominios comprados en Shopify se
+   renuevan desde Shopify).
 
 ## Fuentes de datos
 
