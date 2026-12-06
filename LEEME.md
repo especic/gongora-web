@@ -25,12 +25,14 @@ assets/js/<página>.js         Lógica de cada página
 datos/fred/*.json             Series de FRED descargadas (se generan con el script)
 datos/catalogo.json           Catálogo ligero (lo usa el buscador ⌘K)
 datos/resumen.json            Estadísticas y minigráficos (data center)
-src/worker.js                 Worker de Cloudflare: /api/aviones (proxy de OpenSky)
+src/worker.js                 Worker de Cloudflare: /api/aviones
 wrangler.jsonc                Configuración de Cloudflare Workers
 .assetsignore                 Archivos del proyecto que no se publican en la web
 scripts/actualizar_datos.py   Descarga y actualiza las series de FRED
+scripts/aviones.py            Descarga de OpenSky la posición de todos los aviones
 servidor_local.py             Servidor para probar la web en tu ordenador
 .github/workflows/datos.yml   Actualización diaria automática de los datos
+.github/workflows/aviones.yml Descarga de los aviones cada 15 minutos
 ```
 
 ## Probar la web en tu ordenador
@@ -58,6 +60,28 @@ y sube los datos nuevos; Cloudflare vuelve a publicar la web sola.
 
 Las divisas (BCE vía Frankfurter), las criptomonedas (Binance), el Banco Mundial y PortWatch
 se consultan en directo desde el navegador: no hace falta actualizarlos.
+
+## Los aviones
+
+OpenSky no acepta conexiones desde los servidores de Cloudflare ni desde el navegador del
+visitante, así que el recorrido es este:
+
+1. `.github/workflows/aviones.yml` ejecuta `scripts/aviones.py` cada 15 minutos en GitHub
+   (GitHub a veces lo retrasa unos minutos).
+2. El archivo se publica en la versión **aviones** del repositorio (pestaña *Releases*). No
+   crea commits, así que el historial no crece.
+3. El Worker (`src/worker.js`) lo lee de ahí y lo sirve en `/api/aviones`.
+4. La web muestra siempre la hora de la lectura. Solo pone «En directo» si tiene menos de
+   5 minutos.
+
+Si los aviones dejan de actualizarse, mira en GitHub → **Actions → Aviones** si la última
+ejecución ha fallado. GitHub desactiva las tareas programadas de un repositorio público tras
+60 días sin actividad; si pasa, se reactivan desde esa misma pestaña.
+
+Recomendado: crea una cuenta gratuita en opensky-network.org → Account → **API client** y
+añade en GitHub (repositorio → Settings → Secrets and variables → Actions → New repository
+secret) `OPENSKY_CLIENT_ID` y `OPENSKY_CLIENT_SECRET`. Con la cuenta, el cupo diario de
+OpenSky pasa de 400 a 4.000 créditos (cada lectura del mundo entero gasta 4).
 
 ## Publicar un informe nuevo cada semana
 
@@ -94,11 +118,6 @@ Repositorio: https://github.com/especic/gongora-web (rama `main`).
    - que todas las páginas cargan;
    - que `/api/aviones` devuelve datos;
    - que una dirección inventada muestra la página 404.
-5. Recomendado: crea una cuenta gratuita en opensky-network.org → Account → **API client**,
-   y añade en Cloudflare (Worker → Settings → Variables and secrets, tipo **Secret**)
-   `OPENSKY_CLIENT_ID` y `OPENSKY_CLIENT_SECRET`. Sin cuenta, OpenSky permite unas 100
-   consultas al día del mundo entero, así que los aviones se refrescan como mucho cada
-   15 minutos; con cuenta, cada 90 segundos.
 
 A partir de aquí, cada cambio que llegue a GitHub (tuyo o del robot de datos) se publica solo.
 
@@ -108,11 +127,10 @@ Cosas que conviene saber:
   `gongora.es/datos`. Los enlaces antiguos siguen funcionando.
 - Solo se publican los archivos de la web. Lo que aparece en `.assetsignore` (scripts,
   configuración, este archivo…) no se puede abrir desde el navegador.
-- Nunca subas claves al repositorio: las de OpenSky solo existen en Cloudflare. Para probar
-  el Worker con claves en tu ordenador, usa un archivo `.dev.vars` (ya está en `.gitignore`).
+- Nunca subas claves al repositorio: las de OpenSky van en los secretos de GitHub.
 - Para probar en tu ordenador con el mismo motor que Cloudflare (necesita Node.js):
   `npx wrangler dev` y abre http://localhost:8787. Sin Node, `python3 servidor_local.py`
-  hace lo mismo.
+  sirve la misma web.
 
 ## Dejar Shopify y apuntar gongora.es a la nueva web
 

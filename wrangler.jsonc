@@ -1,13 +1,17 @@
 // Configuración de Cloudflare Workers para gongora.es
 // · Los archivos de la web se sirven tal cual desde la carpeta del proyecto
 //   (lo que no forma parte de la web está en .assetsignore).
-// · src/worker.js solo atiende /api/* (los aviones de OpenSky).
+// · src/worker.js solo atiende /api/* (los aviones).
+// · AVIONES_URL: archivo que publica GitHub Actions cada 15 min (.github/workflows/aviones.yml).
 // · El nombre tiene que coincidir con el del Worker en el panel de Cloudflare.
 {
   "name": "gongora-web",
   "main": "src/worker.js",
   "compatibility_date": "2026-06-01",
   "keep_vars": true,
+  "vars": {
+    "AVIONES_URL": "https://github.com/especic/gongora-web/releases/download/aviones/aviones.json"
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

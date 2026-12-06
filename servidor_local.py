@@ -2,36 +2,26 @@
 """
 Servidor local de Góngora Research.
 
-Sirve la web en http://localhost:8765 y replica la función /api/aviones que en
-producción ejecuta el Worker de Cloudflare (src/worker.js). OpenSky no permite
-llamadas directas desde el navegador, por eso pasan por aquí.
+Sirve la web en http://localhost:8765. /api/aviones pide los aviones a OpenSky en el
+momento (OpenSky no permite llamadas directas desde el navegador). En la web publicada
+los descarga GitHub Actions cada 15 minutos y los sirve el Worker (src/worker.js).
 
 Uso:   python3 servidor_local.py
 """
-import json, os, time, urllib.request
+import json, os, sys, time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
+from aviones import descargar  # noqa: E402  (mismo código que usa GitHub Actions)
+
 PUERTO = int(os.environ.get("PORT", 8765))
-OPENSKY = "https://opensky-network.org/api/states/all"
 _cache = {"t": 0, "body": None}
 
 
 def aviones():
     if _cache["body"] and time.time() - _cache["t"] < 60:
         return _cache["body"]
-    req = urllib.request.Request(OPENSKY, headers={"User-Agent": "curl/8.7.1"})
-    with urllib.request.urlopen(req, timeout=45) as r:
-        d = json.load(r)
-    out = []
-    for s in d.get("states") or []:
-        lon, lat = s[5], s[6]
-        if lon is None or lat is None:
-            continue
-        alt = s[13] if s[13] is not None else s[7]
-        out.append([round(lon, 3), round(lat, 3), round(alt or 0), round(s[9] or 0, 1),
-                    round(s[10] or 0), (s[1] or "").strip(), s[2], 1 if s[8] else 0])
-    body = json.dumps({"time": d.get("time"), "n": len(out), "fuente": "OpenSky Network", "a": out},
-                      separators=(",", ":")).encode()
+    body = json.dumps(descargar(), separators=(",", ":")).encode()
     _cache.update(t=time.time(), body=body)
     return body
 

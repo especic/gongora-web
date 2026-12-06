@@ -244,7 +244,7 @@ async function cmdk() {
   items.unshift({ g: "Páginas", t: "Inicio", k: "00", h: ROOT + "index.html" });
   const extra = [
     ["Mapa · Inflación", "mapa.html#inf"], ["Mapa · Crecimiento del PIB", "mapa.html#gdp"], ["Mapa · Deuda pública", "mapa.html#debt"],
-    ["Mapa · Exportaciones", "mapa.html#exp"], ["Mapa · Renta per cápita", "mapa.html#gdppc"], ["Aviones en directo", "transporte.html#aviones"],
+    ["Mapa · Exportaciones", "mapa.html#exp"], ["Mapa · Renta per cápita", "mapa.html#gdppc"], ["Aviones en vuelo", "transporte.html#aviones"],
     ["Estrechos marítimos · Suez, Ormuz, Malaca…", "transporte.html#barcos"],
   ].map(([t, h]) => ({ g: "Herramientas", t, k: "↗", h: ROOT + h }));
   items = items.concat(extra);

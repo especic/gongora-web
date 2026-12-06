@@ -1,0 +1,45 @@
+# Descarga de OpenSky la posición de todos los aviones y la publica como archivo de la
+# versión (release) «aviones» de este repositorio. El Worker de Cloudflare la lee de ahí
+# porque OpenSky no acepta conexiones desde los servidores de Cloudflare.
+# No crea commits: el historial del repositorio no crece.
+name: Aviones
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"   # cada 15 minutos (GitHub puede retrasarlo unos minutos)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/aviones.py, .github/workflows/aviones.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aviones
+  cancel-in-progress: false
+
+jobs:
+  aviones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - name: Descargar de OpenSky
+        env:
+          OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+          OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
+        run: python3 scripts/aviones.py aviones.json
+
+      - name: Publicar en la versión «aviones»
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view aviones >/dev/null 2>&1 || gh release create aviones --prerelease \
+            --title "Aviones · se actualiza sola" \
+            --notes "Última lectura de OpenSky Network con la posición de todos los aviones. La genera cada 15 minutos .github/workflows/aviones.yml y la usa la web a través de /api/aviones."
+          gh release upload aviones aviones.json --clobber
