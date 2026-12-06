@@ -3,7 +3,7 @@
 Servidor local de Góngora Research.
 
 Sirve la web en http://localhost:8765 y replica la función /api/aviones que en
-producción ejecuta Cloudflare Pages (functions/api/aviones.js). OpenSky no permite
+producción ejecuta el Worker de Cloudflare (src/worker.js). OpenSky no permite
 llamadas directas desde el navegador, por eso pasan por aquí.
 
 Uso:   python3 servidor_local.py
@@ -52,7 +52,7 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def send_error(self, code, message=None, explain=None):
-        # Igual que Cloudflare Pages: las direcciones que no existen muestran 404.html
+        # Igual que en Cloudflare: las direcciones que no existen muestran 404.html
         if code == 404 and os.path.isfile("404.html"):
             with open("404.html", "rb") as f:
                 body = f.read()

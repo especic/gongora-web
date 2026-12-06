@@ -1,7 +1,7 @@
 # gongora.es — Góngora Research
 
-Web estática (HTML, CSS y JavaScript sin compilación) con una función de servidor para
-los aviones. Se aloja gratis en Cloudflare Pages.
+Web estática (HTML, CSS y JavaScript sin compilación) con un pequeño Worker para los
+aviones. Se aloja gratis en Cloudflare Workers.
 
 ## Estructura
 
@@ -17,7 +17,7 @@ informes/plantilla-semanal.html  Plantilla del informe semanal
 sobre-mi.html                 Sobre mí
 404.html                      Página para direcciones que no existen
 
-_headers                      Cabeceras de seguridad y caché (Cloudflare Pages)
+_headers                      Cabeceras de seguridad y caché
 robots.txt, sitemap.xml       Para buscadores (Google, Bing)
 assets/css/style.css          Sistema visual completo (colores en :root)
 assets/js/core.js             Cabecera, ticker, ⌘K, cargadores de datos y motor de gráficos
@@ -25,7 +25,9 @@ assets/js/<página>.js         Lógica de cada página
 datos/fred/*.json             Series de FRED descargadas (se generan con el script)
 datos/catalogo.json           Catálogo ligero (lo usa el buscador ⌘K)
 datos/resumen.json            Estadísticas y minigráficos (data center)
-functions/api/aviones.js      Función de Cloudflare Pages: proxy de OpenSky
+src/worker.js                 Worker de Cloudflare: /api/aviones (proxy de OpenSky)
+wrangler.jsonc                Configuración de Cloudflare Workers
+.assetsignore                 Archivos del proyecto que no se publican en la web
 scripts/actualizar_datos.py   Descarga y actualiza las series de FRED
 servidor_local.py             Servidor para probar la web en tu ordenador
 .github/workflows/datos.yml   Actualización diaria automática de los datos
@@ -52,7 +54,7 @@ código de FRED, nombre, categoría, unidad (compruébala en la ficha de FRED), 
 apto para backtesting y el organismo de origen.
 
 Si subes la web a GitHub, `.github/workflows/datos.yml` ejecuta el script cada día laborable
-y sube los datos nuevos; Cloudflare Pages vuelve a publicar la web sola.
+y sube los datos nuevos; Cloudflare vuelve a publicar la web sola.
 
 Las divisas (BCE vía Frankfurter), las criptomonedas (Binance), el Banco Mundial y PortWatch
 se consultan en directo desde el navegador: no hace falta actualizarlos.
@@ -65,68 +67,64 @@ se consultan en directo desde el navegador: no hace falta actualizarlos.
 3. Sustituye las zonas resaltadas (`<span class="fill">…</span>`) por tu texto.
 4. Añade el informe arriba del todo en `informes/index.html`.
 
-## Publicar la web (GitHub + Cloudflare Pages, gratis)
+## Publicar la web (GitHub + Cloudflare Workers, gratis)
 
-Esta carpeta ya es un repositorio git con un primer commit en la rama `main`.
+Repositorio: https://github.com/especic/gongora-web (rama `main`).
 
-### 1. Subirla a GitHub
+### 1. GitHub
 
-1. En github.com → **New repository**. Nombre, por ejemplo, `gongora-web`. Público o
-   privado, como prefieras. **No** marques «Add a README», «.gitignore» ni licencia: el
-   repositorio tiene que estar vacío.
-2. Desde esta carpeta, en el Terminal (cambia `TU-USUARIO` por tu usuario de GitHub):
+- Para subir cambios: `git add -A`, `git commit -m "mensaje"` y `git push`. Si el robot de
+  datos ha subido algo antes, haz primero `git pull`.
+- GitHub ya no acepta la contraseña de la cuenta: usa un *personal access token* con los
+  permisos **repo** y **workflow** (GitHub → Settings → Developer settings → Personal access
+  tokens → Tokens (classic)). El Mac lo guarda tras el primer uso.
+- **Actions → Actualizar datos** se ejecuta sola cada día laborable a las 06:30 UTC y sube
+  los datos nuevos. También se puede lanzar a mano con **Run workflow**.
 
-   ```bash
-   git remote add origin https://github.com/TU-USUARIO/gongora-web.git
-   git push -u origin main
-   ```
+### 2. Cloudflare Workers
 
-   GitHub ya no acepta la contraseña de la cuenta: si te la pide, usa un *personal access
-   token* (GitHub → Settings → Developer settings → Personal access tokens) o sube la carpeta
-   con GitHub Desktop (File → Add local repository → Publish repository).
-3. En el repositorio → **Actions**: si te pide activarlas, actívalas. Lanza a mano
-   «Actualizar datos» (Run workflow) y comprueba que termina en verde. Desde entonces se
-   ejecuta sola cada día laborable a las 06:30 UTC.
-
-### 2. Publicarla en Cloudflare Pages
-
-1. dash.cloudflare.com → **Workers & Pages** → **Create** → pestaña **Pages** →
-   **Import an existing Git repository** → autoriza GitHub y elige el repositorio.
-   (Si solo ves la opción de Workers, busca el enlace para crear un proyecto de Pages.)
-2. Configuración de build:
-   - Framework preset: **None**
+1. dash.cloudflare.com → **Workers & Pages** → **Create** → **Import a repository** →
+   autoriza GitHub y elige `gongora-web`.
+2. Configuración:
+   - Project name: **gongora-web** (tiene que coincidir con `name` en `wrangler.jsonc`)
    - Build command: *(vacío)*
-   - Build output directory: `/`
-3. **Save and Deploy**. En un minuto tendrás la web en `https://<proyecto>.pages.dev`.
+   - Deploy command: `npx wrangler deploy` (el que viene puesto)
+3. **Deploy**. En uno o dos minutos tendrás la web en `https://gongora-web.<tu-cuenta>.workers.dev`.
 4. Comprueba en esa dirección:
    - que todas las páginas cargan;
-   - que `https://<proyecto>.pages.dev/api/aviones` devuelve datos (la carpeta `functions/`
-     se convierte sola en esa ruta);
+   - que `/api/aviones` devuelve datos;
    - que una dirección inventada muestra la página 404.
 5. Recomendado: crea una cuenta gratuita en opensky-network.org → Account → **API client**,
-   y añade en Cloudflare (proyecto → Settings → Variables and secrets, tipo *Secret*)
-   `OPENSKY_CLIENT_ID` y `OPENSKY_CLIENT_SECRET`. Vuelve a desplegar para que se apliquen.
-   Sin cuenta, OpenSky permite unas 100 consultas al día del mundo entero, así que los
-   aviones se refrescan como mucho cada 15 minutos; con cuenta, cada 90 segundos.
+   y añade en Cloudflare (Worker → Settings → Variables and secrets, tipo **Secret**)
+   `OPENSKY_CLIENT_ID` y `OPENSKY_CLIENT_SECRET`. Sin cuenta, OpenSky permite unas 100
+   consultas al día del mundo entero, así que los aviones se refrescan como mucho cada
+   15 minutos; con cuenta, cada 90 segundos.
 
-A partir de aquí, cada cambio que subas a GitHub (tuyo o del robot de datos) se publica solo.
+A partir de aquí, cada cambio que llegue a GitHub (tuyo o del robot de datos) se publica solo.
 
 Cosas que conviene saber:
 
-- Cloudflare quita el `.html` de las direcciones: `gongora.es/datos.html` pasa a
-  `gongora.es/datos`. Los enlaces antiguos siguen funcionando porque redirige solo.
-- Todo lo que hay en la carpeta se publica, también `scripts/`, `servidor_local.py` y este
-  archivo. No contienen ninguna clave; las claves de OpenSky solo existen en Cloudflare.
-- Nunca subas claves al repositorio. Para probar la función con claves en tu ordenador,
-  usa un archivo `.dev.vars` (ya está en `.gitignore`).
+- La web se sirve sin `.html` en las direcciones: `gongora.es/datos.html` redirige a
+  `gongora.es/datos`. Los enlaces antiguos siguen funcionando.
+- Solo se publican los archivos de la web. Lo que aparece en `.assetsignore` (scripts,
+  configuración, este archivo…) no se puede abrir desde el navegador.
+- Nunca subas claves al repositorio: las de OpenSky solo existen en Cloudflare. Para probar
+  el Worker con claves en tu ordenador, usa un archivo `.dev.vars` (ya está en `.gitignore`).
+- Para probar en tu ordenador con el mismo motor que Cloudflare (necesita Node.js):
+  `npx wrangler dev` y abre http://localhost:8787. Sin Node, `python3 servidor_local.py`
+  hace lo mismo.
 
 ## Dejar Shopify y apuntar gongora.es a la nueva web
 
-- Si compraste el dominio **en Shopify**: Shopify → Configuración → Dominios. Puedes editar
-  los registros DNS ahí o transferir el dominio a otro registrador (por ejemplo, Cloudflare).
-- Si lo compraste **en otro sitio**: cambia los DNS desde ese panel.
-- En Cloudflare Pages → Custom domains → añade `gongora.es` y también `www.gongora.es`;
-  te indica qué registros poner. El certificado HTTPS se crea solo.
+- Para usar `gongora.es` con un Worker, el dominio tiene que estar gestionado por Cloudflare:
+  Cloudflare → **Add a domain** → `gongora.es` (plan Free) y cambia los *nameservers* en el
+  sitio donde compraste el dominio por los dos que te indique Cloudflare.
+- Si compraste el dominio **en Shopify**, lo normal es que Shopify no deje cambiar los
+  nameservers: en ese caso hay que transferirlo a otro registrador (por ejemplo, Cloudflare Registrar) desde Shopify →
+  Configuración → Dominios → Transferir.
+- Cuando el dominio esté activo en Cloudflare: Worker → Settings → **Domains & Routes** →
+  Add → Custom domain → `gongora.es`, y otra vez con `www.gongora.es`. El certificado
+  HTTPS se crea solo.
 - Antes de cancelar Shopify, comprueba que la web nueva ya funciona en gongora.es.
 
 ## Fuentes de datos

@@ -1,0 +1,15 @@
+# Archivos del proyecto que NO se publican en la web (mismo formato que .gitignore)
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars
+.DS_Store
+__pycache__
+node_modules
+src
+scripts
+servidor_local.py
+LEEME.md
+wrangler.jsonc

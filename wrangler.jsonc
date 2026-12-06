@@ -1,0 +1,19 @@
+// Configuración de Cloudflare Workers para gongora.es
+// · Los archivos de la web se sirven tal cual desde la carpeta del proyecto
+//   (lo que no forma parte de la web está en .assetsignore).
+// · src/worker.js solo atiende /api/* (los aviones de OpenSky).
+// · El nombre tiene que coincidir con el del Worker en el panel de Cloudflare.
+{
+  "name": "gongora-web",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}
