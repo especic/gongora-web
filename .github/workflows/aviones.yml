@@ -6,7 +6,9 @@ name: Aviones
 
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"   # cada 15 minutos (GitHub puede retrasarlo unos minutos)
+    # Se pide cada 15 minutos, pero GitHub no garantiza el horario de las tareas programadas:
+    # en la práctica suele ejecutarse una vez por hora. Por eso la web dice «normalmente cada hora».
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -38,8 +40,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          NOTAS: "Última lectura de OpenSky Network con la posición de todos los aviones. La genera .github/workflows/aviones.yml (normalmente cada hora) y la usa la web a través de /api/aviones."
         run: |
           gh release view aviones >/dev/null 2>&1 || gh release create aviones --prerelease \
-            --title "Aviones · se actualiza sola" \
-            --notes "Última lectura de OpenSky Network con la posición de todos los aviones. La genera cada 15 minutos .github/workflows/aviones.yml y la usa la web a través de /api/aviones."
+            --title "Aviones · se actualiza sola" --notes "$NOTAS"
           gh release upload aviones aviones.json --clobber
+          gh release edit aviones --notes "$NOTAS"

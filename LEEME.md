@@ -32,7 +32,7 @@ scripts/actualizar_datos.py   Descarga y actualiza las series de FRED
 scripts/aviones.py            Descarga de OpenSky la posición de todos los aviones
 servidor_local.py             Servidor para probar la web en tu ordenador
 .github/workflows/datos.yml   Actualización diaria automática de los datos
-.github/workflows/aviones.yml Descarga de los aviones cada 15 minutos
+.github/workflows/aviones.yml Descarga de los aviones (normalmente cada hora)
 ```
 
 ## Probar la web en tu ordenador
@@ -66,8 +66,9 @@ se consultan en directo desde el navegador: no hace falta actualizarlos.
 OpenSky no acepta conexiones desde los servidores de Cloudflare ni desde el navegador del
 visitante, así que el recorrido es este:
 
-1. `.github/workflows/aviones.yml` ejecuta `scripts/aviones.py` cada 15 minutos en GitHub
-   (GitHub a veces lo retrasa unos minutos).
+1. `.github/workflows/aviones.yml` ejecuta `scripts/aviones.py` en GitHub. Está programado
+   cada 15 minutos, pero GitHub no garantiza el horario de las tareas programadas y en la
+   práctica suele lanzarlo una vez por hora; por eso la web dice «normalmente cada hora».
 2. El archivo se publica en la versión **aviones** del repositorio (pestaña *Releases*). No
    crea commits, así que el historial no crece.
 3. El Worker (`src/worker.js`) lo lee de ahí y lo sirve en `/api/aviones`.

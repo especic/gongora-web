@@ -4,7 +4,7 @@ Servidor local de Góngora Research.
 
 Sirve la web en http://localhost:8765. /api/aviones pide los aviones a OpenSky en el
 momento (OpenSky no permite llamadas directas desde el navegador). En la web publicada
-los descarga GitHub Actions cada 15 minutos y los sirve el Worker (src/worker.js).
+los descarga GitHub Actions (normalmente cada hora) y los sirve el Worker (src/worker.js).
 
 Uso:   python3 servidor_local.py
 """

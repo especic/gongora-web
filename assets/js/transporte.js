@@ -43,7 +43,7 @@
       const age = fetchedAt - t0, live = age < 5 * 60e3;
       const hora = new Date(t0).toLocaleString("es-ES", age > 12 * 36e5 ? { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } : { hour: "2-digit", minute: "2-digit" });
       $("#air-st").className = live ? "chip live" : "chip"; $("#air-st").textContent = live ? "En directo" : `Lectura ${hora}`;
-      $("#air-src").textContent = `Fuente: OpenSky Network · lectura de las ${hora}${age > 90e3 ? ` (hace ${G.fmt(age / 60e3, 0)} min)` : ""} · se renueva cada 15 min; entre lecturas, posición estimada por velocidad y rumbo`;
+      $("#air-src").textContent = `Fuente: OpenSky Network · lectura de las ${hora}${age > 90e3 ? ` (hace ${G.fmt(age / 60e3, 0)} min)` : ""} · se renueva normalmente cada hora · hasta 10 min después de la lectura, posición estimada por velocidad y rumbo`;
       const air = planes.length, alt = d3.mean(planes, (p) => p.alt), spd = d3.mean(planes, (p) => p.v) * 3.6;
       $("#k-air").textContent = G.fmt(air, 0); $("#k-air-s").textContent = `${G.fmt(d.n - air, 0)} más en tierra`;
       $("#k-alt").textContent = G.fmt(alt, 0); $("#k-spd").textContent = G.fmt(spd, 0);

@@ -4,7 +4,7 @@ Descarga de OpenSky Network la posición de todos los aviones y la guarda compac
 
 Uso:   python3 scripts/aviones.py aviones.json
 
-Lo ejecuta GitHub Actions cada 15 minutos (.github/workflows/aviones.yml) y publica el
+Lo ejecuta GitHub Actions, normalmente cada hora (.github/workflows/aviones.yml), y publica el
 archivo como versión «aviones» del repositorio, de donde lo lee el Worker de Cloudflare:
 OpenSky no acepta conexiones desde los servidores de Cloudflare. servidor_local.py usa
 también la función descargar() para probar la web en tu ordenador.

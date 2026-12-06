@@ -5,7 +5,7 @@
  * Este código solo se ejecuta para las rutas /api/*; hoy solo existe /api/aviones.
  *
  * /api/aviones: OpenSky Network no acepta conexiones desde los servidores de Cloudflare,
- * así que la descarga la hace GitHub Actions cada 15 minutos (.github/workflows/aviones.yml)
+ * así que la descarga la hace GitHub Actions, normalmente cada hora (.github/workflows/aviones.yml),
  * y la publica como archivo de la versión «aviones» del repositorio (variable AVIONES_URL
  * en wrangler.jsonc). Este Worker la lee de ahí y la guarda un par de minutos para no pedirla
  * en cada visita. Cada respuesta lleva la hora real de la lectura de OpenSky («time»), y la

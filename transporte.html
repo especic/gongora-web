@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aviones y barcos — Góngora Research</title>
-  <meta name="description" content="Todos los aviones en vuelo del mundo (OpenSky, cada 15 minutos) y el tráfico diario de los 28 estrechos marítimos del comercio mundial.">
+  <meta name="description" content="Todos los aviones en vuelo del mundo (OpenSky, renovados normalmente cada hora) y el tráfico diario de los 28 estrechos marítimos del comercio mundial.">
   <meta name="theme-color" content="#060708">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060708'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23edeae3' stroke-width='1.6'/%3E%3Cpath d='M12 12h7.5' stroke='%235b8cff' stroke-width='1.6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
     <div class="wrap">
       <div><span class="eyebrow"><b>●</b> Logística global</span><h1 class="display split">Aviones <span class="serif">y barcos.</span></h1></div>
       <div>
-        <p class="lede" data-reveal>Cada punto es un avión real en vuelo según la última lectura de OpenSky, que se renueva cada 15 minutos; entre lecturas, su posición se estima con su velocidad y su rumbo. Debajo, el pulso del comercio marítimo: los buques que cruzan cada día los 28 estrechos que conectan el mundo.</p>
+        <p class="lede" data-reveal>Cada punto es un avión real en vuelo según la última lectura de OpenSky, que se renueva automáticamente, normalmente cada hora; en los 10 minutos siguientes a cada lectura, su posición se estima con su velocidad y su rumbo. Debajo, el pulso del comercio marítimo: los buques que cruzan cada día los 28 estrechos que conectan el mundo.</p>
         <div class="kpis" style="--n:4" data-reveal>
           <div class="kpi"><div class="l">Aviones en vuelo</div><div class="v" id="k-air">—</div><div class="s" id="k-air-s">OpenSky Network</div></div>
           <div class="kpi"><div class="l">Altitud media</div><div class="v" id="k-alt">—</div><div class="s">metros</div></div>
@@ -47,7 +47,7 @@
           </div>
         </div>
         <div class="air-stage" id="air"><canvas id="air-cv" aria-label="Mapa de aviones en vuelo"></canvas><div class="ctip" id="air-tip"></div></div>
-        <div class="pnl-f air-foot"><span id="air-src">Fuente: OpenSky Network · se renueva cada 15 min</span>
+        <div class="pnl-f air-foot"><span id="air-src">Fuente: OpenSky Network · se renueva normalmente cada hora</span>
           <span class="alt-leg">Altitud <i></i> 0 m — 13.000 m</span></div>
       </section>
       <aside class="s3">
